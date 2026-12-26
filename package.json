@@ -1,0 +1,39 @@
+{
+  "name": "resume-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "npm run build && npm start",
+    "start": "node --import tsx server.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "node --import tsx tests/browser.ts",
+    "test:library": "node --import tsx tests/library.ts",
+    "test:mac": "node --import tsx --test macos/test.mjs && npm run test:browser -- --mac && npm run test:library -- --mac",
+    "setup:tex": "node --import tsx setup.ts",
+    "package:mac": "npm run build && node macos/build.mjs",
+    "test:desktop": "node --import tsx macos/desktop.mjs",
+    "install:mac": "node --import tsx macos/install.mjs"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "lucide-react": "^1.96.0",
+    "pdfjs-dist": "^5.4.624",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

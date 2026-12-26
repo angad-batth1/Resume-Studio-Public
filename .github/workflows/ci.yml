@@ -1,0 +1,36 @@
+name: Build and test
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.17.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Verify the Apple Silicon compiler and warm its cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          tools=$(mktemp -d "$RUNNER_TEMP/tex.XXXXXX")
+          curl --fail --location --retry 2 --proto '=https' \
+            'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-aarch64-apple-darwin.tar.gz' \
+            --output "$tools/compiler.tar.gz"
+          (cd "$tools" && echo 'a3f1cac7c5678f01661a92212f58480ae3b0634115d880dbc59e2953ded45667  compiler.tar.gz' | shasum -a 256 -c -)
+          tar -xzf "$tools/compiler.tar.gz" -C "$tools" tectonic
+          echo "$tools" >> "$GITHUB_PATH"
+          PATH="$tools:$PATH" npm run setup:tex
+      - run: npm test

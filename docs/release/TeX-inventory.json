@@ -1,0 +1,1413 @@
+{
+  "assets": {
+    "CaseFolding.txt": [
+      "unicode-data",
+      "tex/generic/unicode-data/CaseFolding.txt",
+      "cdd49e55eae3bbf1f0a3f6580c974a0263cb86a6a08daa10fbf705b4808a56f7"
+    ],
+    "GraphemeBreakProperty.txt": [
+      "unicode-data",
+      "tex/generic/unicode-data/GraphemeBreakProperty.txt",
+      "5a0f8748575432f8ff95e1dd5bfaa27bda1a844809e17d6939ee912bba6568a1"
+    ],
+    "SpecialCasing.txt": [
+      "unicode-data",
+      "tex/generic/unicode-data/SpecialCasing.txt",
+      "78b29c64b5840d25c11a9f31b665ee551b8a499eca6c70d770fcad7dd710f494"
+    ],
+    "UnicodeData.txt": [
+      "unicode-data",
+      "tex/generic/unicode-data/UnicodeData.txt",
+      "806e9aed65037197f1ec85e12be6e8cd870fc5608b4de0fffd990f689f376a73"
+    ],
+    "amsfonts.sty": [
+      "amsfonts",
+      "tex/latex/amsfonts/amsfonts.sty",
+      "dab8b0e621267acfd89736cf97bdcc02647c545c0719c4997be8a7d1bf98f9c3"
+    ],
+    "amssymb.sty": [
+      "amsfonts",
+      "tex/latex/amsfonts/amssymb.sty",
+      "70838b061b56569dd3ed9f339b1bdd1c78ba185de49f27ceae331c97f48b5986"
+    ],
+    "array.sty": [
+      "tools",
+      "tex/latex/tools/array.sty",
+      "43d1c1c28de28563cc37bd36e48506ce1d74adfe6d45ebcfeb4d28c247a6c16a"
+    ],
+    "article.cls": [
+      "latex",
+      "tex/latex/base/article.cls",
+      "8a74bc9183e7a72cc12590bcdaf086eaf317de4f11df70b97a98eb3abb6d07e8"
+    ],
+    "atbegshi-ltx.sty": [
+      "latex",
+      "tex/latex/base/atbegshi-ltx.sty",
+      "eac3d6a1683caa5c563c0de0cf0fa512fb43aca855fd0adb2f855220aeb5d82e"
+    ],
+    "atbegshi.sty": [
+      "atbegshi",
+      "tex/generic/atbegshi/atbegshi.sty",
+      "a73003b4bb2dc8a814533ddbd31600e6626827799c2a465d03ef42e7a33fa71b"
+    ],
+    "atveryend-ltx.sty": [
+      "latex",
+      "tex/latex/base/atveryend-ltx.sty",
+      "28296d48272cadf33da8970c55383082ac603dbeff6e76fc3865ddd3ba389a60"
+    ],
+    "atveryend.sty": [
+      "atveryend",
+      "tex/latex/atveryend/atveryend.sty",
+      "a62143db8b3bf1e52082c32e3feb7450bc90c000c6c48a38fa51cf96a6075eae"
+    ],
+    "auxhook.sty": [
+      "auxhook",
+      "tex/latex/auxhook/auxhook.sty",
+      "1d9f36f4e9674bef594a47cac7d5781e9f7e0c7c8edf9f72769f4dc6f10d1b5f"
+    ],
+    "babel.sty": [
+      "babel",
+      "tex/generic/babel/babel.sty",
+      "e2bfb965555b8794c8cf5a09ed2a6e9e19274255a206dfa19acadbb613569290"
+    ],
+    "bigintcalc.sty": [
+      "bigintcalc",
+      "tex/generic/bigintcalc/bigintcalc.sty",
+      "050f2ad3a3671a1f4f9bcf97784836301bc751507e7ada546632379406aea103"
+    ],
+    "bitset.sty": [
+      "bitset",
+      "tex/generic/bitset/bitset.sty",
+      "af5c7196c69dc9d28225189169b60c9b9039125bc1756c04d54886f0a3e1891e"
+    ],
+    "ckx.map": [
+      "configuration",
+      "no CJK fonts",
+      "2a2ffb20cad1f5935cd29d07582eeab7d67b7c310d449f661448c3e1e22971e3"
+    ],
+    "cmbx12.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmbx12.pfb",
+      "c838238f31d86a9f198873dfaf501601a4fc966845b9c59e7dc251c4e85d1f1f"
+    ],
+    "cmbx12.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmbx12.tfm",
+      "0eb2f13840155007c2d3c59b074322a3aa7358b9643aa314f3146468ae7f0806"
+    ],
+    "cmex10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmex10.pfb",
+      "791b31aa1db8608d0144b3a40fc0fe53383a60f6b00d0e8fd9f06ac4a11df8cb"
+    ],
+    "cmex10.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmex10.tfm",
+      "0890bccea1dd4d27f001ac30e86c63af35bc803e0557c35aafb1903c8d208e92"
+    ],
+    "cmex7.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/cmextra/cmex7.tfm",
+      "373172fe340e4aede5129b89d65f576bfb1fe6932bd55c38f60bcaa84f3d1188"
+    ],
+    "cmex8.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/cmextra/cmex8.tfm",
+      "3f56ab22f7fc6a015813976c6c6cc2fd55736bbaec4958a4562e10719fa18062"
+    ],
+    "cmmi10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmmi10.pfb",
+      "e3661061e8aa474d6de5ffa916edceb0e3d8b998862018c147f0357fce00bcd7"
+    ],
+    "cmmi10.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi10.tfm",
+      "e442c5487f84df70218ff37f775c87060856f5b6e04c011b6cadbbadfcf46645"
+    ],
+    "cmmi12.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmmi12.pfb",
+      "80fa6aa5f49d52e1f7e5120d053b32d463cd0392a68588ef17c0d1523fba7786"
+    ],
+    "cmmi12.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi12.tfm",
+      "79563547084d85388e6909888f9fa7f5cad33bdda44ca6b25b362e1d301db539"
+    ],
+    "cmmi5.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi5.tfm",
+      "8839e40838381a0a3c976bdd5becf72afd60bde5a965c3d9b985c3479c6cf75e"
+    ],
+    "cmmi6.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmmi6.pfb",
+      "c31dbaffb861162eadf3a7210bdf271b0dda577841aed4c0572069b0d52662b6"
+    ],
+    "cmmi6.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi6.tfm",
+      "ab6ecb4aaba9ca1b4259b1d1f64309a785bbaeb09183fd79a066b7764a448a28"
+    ],
+    "cmmi7.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi7.tfm",
+      "ce55681703aae565f17286d800ea9780223132589bdbaeda1751b869aba26a38"
+    ],
+    "cmmi8.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmmi8.pfb",
+      "f396f52d9ed3498c15aa7e694baef74c0a11119624fcd6db66dad4ac76972cb0"
+    ],
+    "cmmi8.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi8.tfm",
+      "65af8c1e162a952cab8e93c834fcf43ce09b508e6c16e512ebb673cd850b0d41"
+    ],
+    "cmmi9.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmmi9.tfm",
+      "20672649a2f07eef8fe07ccb42eeb731023e48f2e0797ecef57c0887da46c032"
+    ],
+    "cmr10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmr10.pfb",
+      "fdcede8794018df5f2b58f0905fb20a2b418ed8f67b73ee12445855dfbe5b1be"
+    ],
+    "cmr10.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr10.tfm",
+      "87f2d8981927644cbecaf3d639e96e348ea4e7be49d8804468bd8ba9ff3f5244"
+    ],
+    "cmr12.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmr12.pfb",
+      "9b58bfa828b9553b7c8331cf26c45443b836f8aab62e820b40a5b65c8531dd42"
+    ],
+    "cmr12.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr12.tfm",
+      "1ce8af37ed38e93940829d3540e494eaaddc5201758d036b9074467e70a738dc"
+    ],
+    "cmr17.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr17.tfm",
+      "86b6e8a52aae6ad1655e32099e12bd2904b158aba4c8afb74143266d2d9cd18f"
+    ],
+    "cmr5.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr5.tfm",
+      "581be818f67bd11a1792d05e129abe3ea30c5cbdfce3bed8da7c5fb50f5ba95b"
+    ],
+    "cmr6.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmr6.pfb",
+      "9fe20cb9ef24a0f4c74d38a65d4eee5cff3165f3b8600407ceba396aeb2b7617"
+    ],
+    "cmr6.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr6.tfm",
+      "106afa9172f0c00e58b9f5cbc72b302a18aaeeaddf50caca145af9cc0b81afd2"
+    ],
+    "cmr7.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr7.tfm",
+      "28f9f4d237bdae4babef4a59d90f17686a09d6f9df0b2c3c23b2ba15f20eee82"
+    ],
+    "cmr8.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmr8.pfb",
+      "8150cbfac5cfe53040327df171c3059f10730b32cabf2504b01713d639a11feb"
+    ],
+    "cmr8.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr8.tfm",
+      "4c5ae243ac0aa254e7ec7f0602cc2a4351e5011ff0cb6dc150a5f6de19585de6"
+    ],
+    "cmr9.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmr9.tfm",
+      "2ffa73e8446c1d46c3509a0f65ff97d4d09de46f48e1ce578a1004498b67dba9"
+    ],
+    "cmsy10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmsy10.pfb",
+      "62ee8cef552017551cd3e026a483e700730103eceaad959c87b7730017f59cff"
+    ],
+    "cmsy10.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmsy10.tfm",
+      "0ca13d421ac7133271aed7c935099ecf3d1d08ac9e15f81acb34a16564ab8a46"
+    ],
+    "cmsy5.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmsy5.pfb",
+      "46da57e5a06866efa9a20f3dd350811b5d3279a5ae789af63e530f1f570e3c7f"
+    ],
+    "cmsy5.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmsy5.tfm",
+      "6b7dc18cba9ca8996d7b146f1ed78d9227577b26248083310fec227692198ca5"
+    ],
+    "cmsy6.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmsy6.pfb",
+      "73eed8a83a07d8ef04d240da22bce1fd3646074f46179e3677f4f42a542f20b6"
+    ],
+    "cmsy6.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmsy6.tfm",
+      "137eb9f38f661c66309614066a7b5d63d8969d33aba0c9efee9f844a4ce65b50"
+    ],
+    "cmsy7.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmsy7.tfm",
+      "4f59bbf683e947c807158641621982dc83f55fec042fea7963d8ce9f9da98256"
+    ],
+    "cmsy8.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmsy8.pfb",
+      "2313392f0f4cd974d9da5fb54a52feae126059759edc04a4e47e33ea6027418b"
+    ],
+    "cmsy8.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmsy8.tfm",
+      "84c37f07ca360c41ad0a0fba7387d279d72457c69bdae03653208c683d8de6bc"
+    ],
+    "cmsy9.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmsy9.pfb",
+      "8049871d56d74fe3f8f2375afbb1e59b149bf6835027b4a101051cfca1c1a779"
+    ],
+    "cmsy9.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmsy9.tfm",
+      "b57c5c42a7991a004ee1b40b340d7bd12cc75ab0a6f7daf7a207827504f91712"
+    ],
+    "cmti10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmti10.pfb",
+      "b6f162e1549a649c7e9b2edfb77306f60e1b0da74547f33cba39ff6ba0bdd473"
+    ],
+    "cmti10.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmti10.tfm",
+      "46a66e937f809c4fbe317947b583a14b408aca41ecb835eca3be46391190432a"
+    ],
+    "cmti12.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/cm/cmti12.pfb",
+      "4f343bda5844ca1782bbad5e6d4052519c2f4e6f1e3bfb1a3a514a280e2608c9"
+    ],
+    "cmti12.tfm": [
+      "cm",
+      "fonts/tfm/public/cm/cmti12.tfm",
+      "92d92985d932893a426546c1e59b69107423785857f6f29aa866be0aa8970883"
+    ],
+    "color.cfg": [
+      "graphics-cfg",
+      "tex/latex/graphics-cfg/color.cfg",
+      "a3529ccdadc8248b4c5d7c34ceea53bdc1509b54f18a192ad51b924bd297d8df"
+    ],
+    "color.sty": [
+      "graphics",
+      "tex/latex/graphics/color.sty",
+      "db5153a66a97071b91dc2a2ed59f9b8c87f90082e08573c8c94dba2a46b002bf"
+    ],
+    "dvipsnam.def": [
+      "graphics",
+      "tex/latex/graphics/dvipsnam.def",
+      "673defc8ad33067cca34b0c3084a677eaadafd520253fd9a603598199884b287"
+    ],
+    "english.ldf": [
+      "babel-english",
+      "tex/generic/babel-english/english.ldf",
+      "5a636696c3bb3c13820ebbcf667d5d38756109ac50247533c1b8608a4c9dd030"
+    ],
+    "enumitem.sty": [
+      "enumitem",
+      "tex/latex/enumitem/enumitem.sty",
+      "a217353d233e54e8c0944d87ea2924ec1f20d849a35b749698df03884856e5e3"
+    ],
+    "etexcmds.sty": [
+      "etexcmds",
+      "tex/generic/etexcmds/etexcmds.sty",
+      "a7db2834e02bd11be0e62a3be15e3dc293ba1be9196f19b29b9d98bfdbeb7514"
+    ],
+    "expl3-code.tex": [
+      "l3kernel",
+      "tex/latex/l3kernel/expl3-code.tex",
+      "04780206724a879fffaac302a2f40cca3794ed0b7d2893836f4c41aef5b61559"
+    ],
+    "expl3.ltx": [
+      "l3kernel",
+      "tex/latex/l3kernel/expl3.ltx",
+      "e3c7518fc54d9473803e1fd7361b456af743ed746ac87d0280cb24fe60286084"
+    ],
+    "fancyhdr.sty": [
+      "fancyhdr",
+      "tex/latex/fancyhdr/fancyhdr.sty",
+      "cc6791065900f898299156662bf8a8d7d462daf2bb9af5a84bca6eb63dcac0a0"
+    ],
+    "fontenc.sty": [
+      "latex",
+      "tex/latex/base/fontenc.sty",
+      "fbb556576fb1ef9221a3b4808c1e6437fa8a3b0ffd3aaee49c35de2c6b66765d"
+    ],
+    "fontmath.cfg": [
+      "latex",
+      "tex/latex/base/fontmath.cfg",
+      "cb048d6014f21291239b794b75d7dcd8bd7560d587b101021fc8017b93e4de3c"
+    ],
+    "fontmath.ltx": [
+      "latex",
+      "tex/latex/base/fontmath.ltx",
+      "82da9231ae7a2a2cb6a1aebe1f97d8ae3f3751537b556d6c2a83052d56523fa9"
+    ],
+    "fonttext.cfg": [
+      "latex",
+      "tex/latex/base/fonttext.cfg",
+      "5292b593e70280193e784b7c5ec32d1b20bf1a03f3b5dce42098f0d713d6b3b9"
+    ],
+    "fonttext.ltx": [
+      "latex",
+      "tex/latex/base/fonttext.ltx",
+      "75a7357326f25fe0ffe98025dfa3d22cf68e8531af64eec1cb4e4d1ae025b114"
+    ],
+    "fullpage.sty": [
+      "preprint",
+      "tex/latex/preprint/fullpage.sty",
+      "4c8c3d3547763239254e4c376ab9e459210de71de63993826fbe72fb3b0f11eb"
+    ],
+    "gettitlestring.sty": [
+      "gettitlestring",
+      "tex/generic/gettitlestring/gettitlestring.sty",
+      "26ab10fd43fd5a90f98bcbed3a99978808da8878eb73835db4e0346371aee41e"
+    ],
+    "glyphlist.txt": [
+      "glyphlist",
+      "fonts/map/glyphlist/glyphlist.txt",
+      "1d090feeb2cef487186d67f42d0b106bf09abf67e2cd94ab99e238d57c561d56"
+    ],
+    "hxetex.def": [
+      "hyperref",
+      "tex/latex/hyperref/hxetex.def",
+      "3bc88c9cb785d759a434c8fc9dc123a52652f68c434432d6995361a3d0837577"
+    ],
+    "hycolor.sty": [
+      "hycolor",
+      "tex/latex/hycolor/hycolor.sty",
+      "8acaa03eda19a8158780356701e905e354e1dc47dc736e6e26fc860c12a15e14"
+    ],
+    "hyperref.sty": [
+      "hyperref",
+      "tex/latex/hyperref/hyperref.sty",
+      "80c112ce3d8723fe44c40a5c7ef05666adb6f0101a9c3c310165ed0e03c2b2a6"
+    ],
+    "hyphen.cfg": [
+      "babel",
+      "tex/generic/babel/hyphen.cfg",
+      "57612144ca3fb080919ef8caaaacb88bd485ca944ec7ae1c50762199144d9216"
+    ],
+    "hyphen.tex": [
+      "hyphen-base",
+      "tex/generic/hyphen/hyphen.tex",
+      "2c18acdc04c1a066aeb1759905e7ca449f0616c314b5ed6aebe55b9d4a89b8d4"
+    ],
+    "iftex.sty": [
+      "iftex",
+      "tex/generic/iftex/iftex.sty",
+      "2de50639c1f27201f2b4d04e9083e0a51fc5a73b8908eea2e80d6e3205636d4a"
+    ],
+    "ifvtex.sty": [
+      "iftex",
+      "tex/generic/iftex/ifvtex.sty",
+      "1138730b9ad7d9f664b4760a4ea0ae0945afd21c006b76b67e623e863bbf3756"
+    ],
+    "infwarerr.sty": [
+      "infwarerr",
+      "tex/generic/infwarerr/infwarerr.sty",
+      "8c3e23b8bb7d940ff26cb0cf96e0151f540acf55020dc3c1aa8bcdb2eb66305c"
+    ],
+    "intcalc.sty": [
+      "intcalc",
+      "tex/generic/intcalc/intcalc.sty",
+      "1343ba1b10b245bfd199c22947249af1d756808690c7811c90f07fe0a3772080"
+    ],
+    "kanjix.map": [
+      "configuration",
+      "no CJK fonts",
+      "2a2ffb20cad1f5935cd29d07582eeab7d67b7c310d449f661448c3e1e22971e3"
+    ],
+    "keyval.sty": [
+      "graphics",
+      "tex/latex/graphics/keyval.sty",
+      "8434ad08617159240fd19b4fcae8bf79a6137af413f3798c8a750e9839f8902e"
+    ],
+    "kvdefinekeys.sty": [
+      "kvdefinekeys",
+      "tex/generic/kvdefinekeys/kvdefinekeys.sty",
+      "c42f0c2628dc5fbd95b535cf8cd3cc964347653c099d38c0d416f896d84e8240"
+    ],
+    "kvoptions.sty": [
+      "kvoptions",
+      "tex/latex/kvoptions/kvoptions.sty",
+      "70595629ec990ba8c0b6e6a54afcff2603464e6fce380a54a98549a78d2fc74a"
+    ],
+    "kvsetkeys.sty": [
+      "kvsetkeys",
+      "tex/latex/kvsetkeys/kvsetkeys.sty",
+      "e3fcf7f3372a27bb478eb9488eca1e25ed382480d02a6898f190bd955388e055"
+    ],
+    "l3backend-xetex.def": [
+      "l3backend",
+      "tex/latex/l3backend/l3backend-xetex.def",
+      "f778824bfaf6fd22bfe2dd6b9d23224ec7493ab74ef8fbcad2ec50bd475dafe3"
+    ],
+    "language.dat": [
+      "configuration",
+      "English patterns",
+      "0cf9b22368f29227d8ac86036bc65611b42ae5ef5f04b448a0b0609fd395c42d"
+    ],
+    "lasy10.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lasy10.tfm",
+      "9ed02dc3eddbdab5b967b6be0157ae5061f34bac328f04d1465fb851b7c72c8a"
+    ],
+    "lasy5.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lasy5.tfm",
+      "131b380c62fdd5c62375226c15211b34f6a98003d4b1aaf95b74d6461e70e3d6"
+    ],
+    "lasy6.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lasy6.tfm",
+      "0dfa9a3835991fd38d5b57b556f76605dde4332feba71870dd708ab4b0c554c1"
+    ],
+    "lasy7.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lasy7.tfm",
+      "ede6002526bb60fa4ad09a3947ccce603945c238d362c8c560af1ed0375af07f"
+    ],
+    "lasy8.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lasy8.tfm",
+      "e5eb43ce18636aaaef60a001e00c2fe7d85f8f77cd68da5928a20cd722b85658"
+    ],
+    "lasy9.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lasy9.tfm",
+      "7772e8cb7262053c03c4ac69d9a274783c4194cb04056234e85995bf74fc2950"
+    ],
+    "latex.ltx": [
+      "latex",
+      "tex/latex/base/latex.ltx",
+      "e7f525888be6d59d94fd6d66896ec156e15be57a1b98adfcfa7836b9df978f7b"
+    ],
+    "latex2e-first-aid-for-external-files.ltx": [
+      "firstaid",
+      "tex/latex/firstaid/latex2e-first-aid-for-external-files.ltx",
+      "243052cc3e6abc65cf0f07738d1a52416abcf0615be818238a9056d8442088ab"
+    ],
+    "latexsym.sty": [
+      "latex",
+      "tex/latex/base/latexsym.sty",
+      "07480ee7100efa212bf4fda96f5a88e40f0f24d37d8c61235685784f87a002a0"
+    ],
+    "lcircle10.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lcircle10.tfm",
+      "f5aaff47e226ff644ae94765b8d6012e0ffb6d62956993acac2f2dd4ad589929"
+    ],
+    "lcirclew10.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/lcirclew10.tfm",
+      "7906e4c5d770db4002740cba4d8194281b06d6fe7edd9d9949b60a291b753646"
+    ],
+    "letltxmacro.sty": [
+      "letltxmacro",
+      "tex/latex/letltxmacro/letltxmacro.sty",
+      "3a5e77870557530b7bef361a2d5af7346121807e335dcc291cb6fb6a773b569a"
+    ],
+    "line10.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/line10.tfm",
+      "250200d9efa885fecff118d72e5239adacd0783ccb00c4fb96fa677708ce5217"
+    ],
+    "linew10.tfm": [
+      "latex-fonts",
+      "fonts/tfm/public/latex-fonts/linew10.tfm",
+      "925de632e8afb641692c58bf6c464fb1aa79782212523532590dd6b91b78c40f"
+    ],
+    "lm-rm.enc": [
+      "lm",
+      "fonts/enc/dvips/lm/lm-rm.enc",
+      "8bf8f9bd48d49aa3f3c597716908854e4d9207b009c109e6d9c5887feb856844"
+    ],
+    "lmbx12.pfb": [
+      "lm",
+      "fonts/type1/public/lm/lmbx12.pfb",
+      "fb9b7cf1d13a8a837c2c6b238e7255f8d6f4cd6608bf3024ee68e43d04f01a08"
+    ],
+    "lmr10.pfb": [
+      "lm",
+      "fonts/type1/public/lm/lmr10.pfb",
+      "84eb01245abb17c0530ca3909427256d73df8bed2d7243b9f2717ca08c010ac8"
+    ],
+    "lmr12.pfb": [
+      "lm",
+      "fonts/type1/public/lm/lmr12.pfb",
+      "d5fd4fdecfdbc8f97e955964aa2574927182303df178fe0c2e568fe9056e326c"
+    ],
+    "lmri10.pfb": [
+      "lm",
+      "fonts/type1/public/lm/lmri10.pfb",
+      "1239c71330ac8f0584e22f4d6abd0f016421fc73c545b15512ccf80b263f5c66"
+    ],
+    "lmri12.pfb": [
+      "lm",
+      "fonts/type1/public/lm/lmri12.pfb",
+      "78dc9fcb4af454305a5564d568eace838c375f3bf3d82337b0e87fdeb00e2d2c"
+    ],
+    "lmroman10-bold.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman10-bold.otf",
+      "102fe06c430a8b681b2bf6876b7cd967ae4d47b4b6b41d915eb7913b726d9fb1"
+    ],
+    "lmroman10-bolditalic.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman10-bolditalic.otf",
+      "c37a28eed7a6e03f792b98b5e5f637b2fcda378bb4855f99284f1a88fe35f124"
+    ],
+    "lmroman10-italic.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman10-italic.otf",
+      "c1fce25075567bb8dbf2151658c3b442690041db17a2d49fc9e55905ea5b7169"
+    ],
+    "lmroman10-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman10-regular.otf",
+      "1aa18cfefa58132c52ce5de70db1fd1154201c19cd2b2cdaffba4906a33e6852"
+    ],
+    "lmroman12-bold.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman12-bold.otf",
+      "28c8782ac2b6486958b5dc7610ada7800c53546ff7f36bc65909a876e1cd338e"
+    ],
+    "lmroman12-italic.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman12-italic.otf",
+      "ada6b3f451238784e5a5ea75d43efa1eb4329cd75ce65bf047ed2f31b7b5e2f3"
+    ],
+    "lmroman12-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman12-regular.otf",
+      "e6be218ae83e61aa8a29990d3cdc401c678c1962188cb9a4a8b6359e4f5e5870"
+    ],
+    "lmroman17-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman17-regular.otf",
+      "ed048c80fb4b67663b80899b89fe5fba17d7442e1286d61fd08fe5689c6b7c3c"
+    ],
+    "lmroman5-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman5-regular.otf",
+      "954bd9c376597c7043e7b616430163e0158155edf7434fd70082cf8460c08533"
+    ],
+    "lmroman6-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman6-regular.otf",
+      "501396c437f76c260b8724265b8495f318a640ee5a4674852ecbb20daf256696"
+    ],
+    "lmroman8-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman8-regular.otf",
+      "f73015c3827596586faa380c398501caf9b5bcbb6f40b46af6a51277ca97c9fc"
+    ],
+    "lmroman9-bold.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman9-bold.otf",
+      "f72feac9ea12eb858d8093d6c0ee710a6c25f59b61278c88ec41c0a680838415"
+    ],
+    "lmroman9-italic.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman9-italic.otf",
+      "2106cffcdc9f9cb411d7c3441e34d77a168b998a58b40e727ab5b815437d1975"
+    ],
+    "lmroman9-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmroman9-regular.otf",
+      "8ab7b017fc67ea0e30cbf9e7ebd940010442ea67b40cf65f87d73f3ca11b0e6f"
+    ],
+    "lmromancaps10-oblique.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmromancaps10-oblique.otf",
+      "603e6bb88c206f3252d2ca1a061d0faf252dd6c87501f2efa32ce2f70793b1ad"
+    ],
+    "lmromancaps10-regular.otf": [
+      "lm",
+      "fonts/opentype/public/lm/lmromancaps10-regular.otf",
+      "1ab40332a969892c7ed6cb010193b5276ccef1da6798bcbd1a465fee23d29334"
+    ],
+    "load-unicode-data.tex": [
+      "unicode-data",
+      "tex/generic/unicode-data/load-unicode-data.tex",
+      "4a28e1800cdf2153983fe5587eea7431a97657976299c8af218079bc679a7d3e"
+    ],
+    "ltxcmds.sty": [
+      "ltxcmds",
+      "tex/generic/ltxcmds/ltxcmds.sty",
+      "72a45b7f07d85a66605bbec6c0f783527995722e15c3bc5963b3048b9831bbc0"
+    ],
+    "mathcolor.ltx": [
+      "graphics",
+      "tex/latex/graphics/mathcolor.ltx",
+      "0804bb6e9e1eeeaeda861f29206d308194ea7cc846e38abaa344cdefa1d408cd"
+    ],
+    "msam10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/symbols/msam10.pfb",
+      "f2e3b470b988a46272125e917531690d3c4d03ac7238f112b07337f972a537fa"
+    ],
+    "msam10.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/symbols/msam10.tfm",
+      "3b54bde5cb0e0bd071eea7bc702ed3a1a284f786779ef8e75b06eba4104bb9f2"
+    ],
+    "msam5.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/symbols/msam5.tfm",
+      "c800d1dfd533040219fcc06d52e0e00c2a20fb9b0039fe9f58ccec53fd003a9f"
+    ],
+    "msam7.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/symbols/msam7.tfm",
+      "719d100c110fa1cfae9ad0b63e6c21753f4980f925fa516c1a04961e206f69d5"
+    ],
+    "msbm10.pfb": [
+      "amsfonts",
+      "fonts/type1/public/amsfonts/symbols/msbm10.pfb",
+      "d2121de7e7c14490a2d352e3b62e62882d6c300235464bfa577e6055696e6e62"
+    ],
+    "msbm10.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/symbols/msbm10.tfm",
+      "d9f5f519ec718e9dbccb8527c1f5d3b4a008dfb946377f97f71611b385d3d010"
+    ],
+    "msbm5.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/symbols/msbm5.tfm",
+      "9e0909a297a3097e50960158d324006ddd5302db665400fa1fdf966df14e1a17"
+    ],
+    "msbm7.tfm": [
+      "amsfonts",
+      "fonts/tfm/public/amsfonts/symbols/msbm7.tfm",
+      "361b5530a4b410c6274e9330c11e993843c62e394323aeaa6e0aee61e8042444"
+    ],
+    "nameref.sty": [
+      "hyperref",
+      "tex/latex/hyperref/nameref.sty",
+      "ed331acd0f458aaf765aabcfc5c6dda1d8dd1dd40467df056c05bd92e233184c"
+    ],
+    "omlcmm.fd": [
+      "latex",
+      "tex/latex/base/omlcmm.fd",
+      "ae1f44bb5514fe284007d9b39d2feb0192f5c2f408b4b72a41ffe7fd28875515"
+    ],
+    "omlenc.def": [
+      "latex",
+      "tex/latex/base/omlenc.def",
+      "c98a68eac846deb7d20e6c9d9569799af281726562bd375b3eb0e60d2c064a60"
+    ],
+    "omscmsy.fd": [
+      "latex",
+      "tex/latex/base/omscmsy.fd",
+      "65bbf91593193ad985e1302084534741b58f3ca760bbdcc98878c63626a138fd"
+    ],
+    "omsenc.def": [
+      "latex",
+      "tex/latex/base/omsenc.def",
+      "eb4c744d5fc213091c47fde179ab37c8661ed2bdd5e310bcfb364deb13efbe87"
+    ],
+    "omxcmex.fd": [
+      "latex",
+      "tex/latex/base/omxcmex.fd",
+      "1b5892d4aa87d0e2cb2ae95e112d3dbcb2b423ac5a61d602ddc05ff543f43b4d"
+    ],
+    "ot1cmr.fd": [
+      "latex",
+      "tex/latex/base/ot1cmr.fd",
+      "cc7808399434c184b8936a27e9605cc4781a9c06a93e251d8260b4c1446ccab5"
+    ],
+    "ot1cmss.fd": [
+      "latex",
+      "tex/latex/base/ot1cmss.fd",
+      "a35fc16742bbe001df3320f8e78e81fba980d42f00f32d8dc2185d5c3a56c681"
+    ],
+    "ot1cmtt.fd": [
+      "latex",
+      "tex/latex/base/ot1cmtt.fd",
+      "8abfc3effc988538cb7349ad04c6ad33bb645187944f91daf07b086887d1120f"
+    ],
+    "ot1enc.def": [
+      "latex",
+      "tex/latex/base/ot1enc.def",
+      "86e0e456930c94f82cdfa6be86fe64108ab73abaece94b3bbe80b1aada24e431"
+    ],
+    "ot1lmr.fd": [
+      "lm",
+      "tex/latex/lm/ot1lmr.fd",
+      "51291fc1c1086c51d64f914ecc8051fe0dbe3f7601e89f2a5e18a5df5c6da1ea"
+    ],
+    "pd1enc.def": [
+      "hyperref",
+      "tex/latex/hyperref/pd1enc.def",
+      "b4f7bafae21a3896e3b82b43c2c6d7c699b032e13d91c214978612c3a0bd962c"
+    ],
+    "pdfescape.sty": [
+      "pdfescape",
+      "tex/generic/pdfescape/pdfescape.sty",
+      "b3f0e56366c11b85dae521f9a48a6fd415dec1ce8c83152fde813a9f64445b49"
+    ],
+    "pdfglyphlist.txt": [
+      "glyphlist",
+      "duplicate Adobe glyphlist.txt",
+      "1d090feeb2cef487186d67f42d0b106bf09abf67e2cd94ab99e238d57c561d56"
+    ],
+    "pdftex.map": [
+      "amsfonts + lm",
+      "joined cm.map, cmextra.map, latxfont.map, lm-rm.map, symbols.map",
+      "1308c2402dc2b66fa34024fec9d8567ab24f3f32bc2a3bd026f565423e1b5842"
+    ],
+    "pdftexcmds.sty": [
+      "pdftexcmds",
+      "tex/generic/pdftexcmds/pdftexcmds.sty",
+      "2df7e0bd148c99d8097352b8ac9948dccf91d61ba360dcf43f82206933b6045b"
+    ],
+    "preload.cfg": [
+      "latex",
+      "tex/latex/base/preload.cfg",
+      "4f5f54bfbd1db69920f6c96a6b5bbc4344e013cb05dedaf62565ce24939129aa"
+    ],
+    "preload.ltx": [
+      "latex",
+      "tex/latex/base/preload.ltx",
+      "b51e619588fe44d573b6abf0b056ecf65468143771926fb5163f950501bd44b7"
+    ],
+    "puenc.def": [
+      "hyperref",
+      "tex/latex/hyperref/puenc.def",
+      "6e20bb871cd6fad5791b868ce305e19eeeb9479ff940350ff8becd7e75fb86db"
+    ],
+    "pzdr.tfm": [
+      "configuration",
+      "generated space-only metric",
+      "f965089452ab1e8803df7a2f39408b36b2a9cffe18da08177627bc6f5137ecde"
+    ],
+    "refcount.sty": [
+      "refcount",
+      "tex/latex/refcount/refcount.sty",
+      "1bd5d42025520bef74f8808af99cf3f3be7d2e3774b9931bf85c11ba81bb6cab"
+    ],
+    "rerunfilecheck.sty": [
+      "rerunfilecheck",
+      "tex/latex/rerunfilecheck/rerunfilecheck.sty",
+      "7e22b1ca949259c61d3721bca0a56bcccf7e47cfc776027c5863941635c07aa1"
+    ],
+    "rm-lmbx12.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmbx12.tfm",
+      "3aa1bcc337ffbf2e92976e5484bd4212c0c14ecbd823a28ae6fdafdbffd3705b"
+    ],
+    "rm-lmr10.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmr10.tfm",
+      "50dc8240a67003c1ec5bcd55f703c87189aeab0d199c42b4dc3e141a02488998"
+    ],
+    "rm-lmr12.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmr12.tfm",
+      "9d4e3d8e39a41b93d91f79c1c47d2297efb7b1af220b94860693c08361f227aa"
+    ],
+    "rm-lmr6.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmr6.tfm",
+      "eb0bfdf8db3ae1409639fac9c88f84923872500d882d9ff8dc37aff445c723fe"
+    ],
+    "rm-lmr8.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmr8.tfm",
+      "80bcbfd844d2310ac1d3bead45aee25e91b1a4a0a60ff1771959b9a1e90ec1a2"
+    ],
+    "rm-lmri10.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmri10.tfm",
+      "b480b306e66d39a4c12110ff741ab268b83ba46237d7a29cb73410de273aed88"
+    ],
+    "rm-lmri12.tfm": [
+      "lm",
+      "fonts/tfm/public/lm/rm-lmri12.tfm",
+      "cad6da989c57690b0c0c17c698d0fc2b3900a4a449ce07963737e985a95dd273"
+    ],
+    "size10.clo": [
+      "latex",
+      "tex/latex/base/size10.clo",
+      "2b52a9732e3136d634efc81bb31595757db97e477a7953f1bc087ead5ee3021a"
+    ],
+    "size11.clo": [
+      "latex",
+      "tex/latex/base/size11.clo",
+      "03dc0b74b484c2cd087620e6801b541e12c5022d54debf09486cacd603d0178a"
+    ],
+    "size12.clo": [
+      "latex",
+      "tex/latex/base/size12.clo",
+      "a3e61874ca8e6909bc1aaf75fa77230d73bcabf4649b68dc011d44a963ca4be1"
+    ],
+    "stringenc.sty": [
+      "stringenc",
+      "tex/generic/stringenc/stringenc.sty",
+      "b134a7bba648a6987afc83ddfb6a3fcdad43bcae6b616e533eb484306d56ac45"
+    ],
+    "t1cmr.fd": [
+      "latex",
+      "tex/latex/base/t1cmr.fd",
+      "a89da06820ac4b28aeb8bf7d7ed69a970f3ba9c07453b7de2b545348b137b400"
+    ],
+    "t1enc.def": [
+      "latex",
+      "tex/latex/base/t1enc.def",
+      "10d0e701c41f4b0094cfe133649ddf73710bfd8ecd08c6b01577840d4f15971d"
+    ],
+    "tabularx.sty": [
+      "tools",
+      "tex/latex/tools/tabularx.sty",
+      "fef9e6d6936c28b0b60259550d7ccdb4bf688d804c68da62ce4f89ec22ade5a0"
+    ],
+    "tectonic-format-latex.tex": [
+      "configuration",
+      "format entry",
+      "86d8d12cfdfbe74a81b9df7c5b38a766303a772d57e7cb0d228e1e7b9294cf34"
+    ],
+    "tex-text.tec": [
+      "xetex",
+      "texmf-dist/fonts/misc/xetex/fontmapping/base/tex-text.tec",
+      "511836c4d363daffa1c789956bdb44b89ac526ef3e4215a846c313b717447d40"
+    ],
+    "texsys.cfg": [
+      "latex",
+      "tex/latex/base/texsys.cfg",
+      "a0986d94c81fd7ce2251695a1affc58060055ccc9430483e64a73f4aa5e53306"
+    ],
+    "titlesec.sty": [
+      "titlesec",
+      "tex/latex/titlesec/titlesec.sty",
+      "a8948d15987e13761cb2d97d05703051013779963336094044b5f1993057c1fb"
+    ],
+    "ts1cmr.fd": [
+      "latex",
+      "tex/latex/base/ts1cmr.fd",
+      "eba1b0d91a75334713c80e7873a994fae79d6d391b79f1a3f7c6fb7da6ed1d8a"
+    ],
+    "ts1enc.def": [
+      "latex",
+      "tex/latex/base/ts1enc.def",
+      "41034415d2a115dd31745c8e0d5c283b4b375b280edb631afd0eaca7d557b83a"
+    ],
+    "ts1lmr.fd": [
+      "lm",
+      "tex/latex/lm/ts1lmr.fd",
+      "ecda20924242346d91d241e19c89a9a36c7423dc76b1c94e4a3d4d8b51d235d7"
+    ],
+    "tuenc.def": [
+      "latex",
+      "tex/latex/base/tuenc.def",
+      "effba197edfad8017491f9c9527d5069466cae3e2183a52ee1666d5412fa5301"
+    ],
+    "tulmr.fd": [
+      "latex",
+      "tex/latex/base/tulmr.fd",
+      "3fdc0d3b077b14aee5ae70875c2e554b1756f60e76ed7b63dce5876b044412b1"
+    ],
+    "tulmss.fd": [
+      "latex",
+      "tex/latex/base/tulmss.fd",
+      "786768789545f2f0dd584b5e509cbe223bb73e57a6d003b682cb3cb7fad6c31c"
+    ],
+    "tulmtt.fd": [
+      "latex",
+      "tex/latex/base/tulmtt.fd",
+      "adfd33c7902eedcb6a0bfd14b266a9295fa11080eb23b28afa7922f3ceb98bca"
+    ],
+    "txtbabel.def": [
+      "babel",
+      "tex/generic/babel/txtbabel.def",
+      "f9e155a9c9007d3c87ed48f95bf37724e27ffc74c30f253d36827553c05d61ef"
+    ],
+    "ucmr.fd": [
+      "latex",
+      "tex/latex/base/ucmr.fd",
+      "aaf09e133c9a06f1ba467118de23db9b40f130e416556c99e7775de2b43bae59"
+    ],
+    "ulasy.fd": [
+      "latex",
+      "tex/latex/base/ulasy.fd",
+      "576dee42e332569108cbb9d3f3ac61fc82e3aff4de8bb15bfb005bddb493f83a"
+    ],
+    "umsa.fd": [
+      "amsfonts",
+      "tex/latex/amsfonts/umsa.fd",
+      "48355e960333be747dd7b4500e76fde7c3ef0b1fa9c74ec0f1438af0d3a661a4"
+    ],
+    "umsb.fd": [
+      "amsfonts",
+      "tex/latex/amsfonts/umsb.fd",
+      "e20f21f6ed631cbe3a627d5da5fef82367732a7d51207f8df5ee7e9c77ee342e"
+    ],
+    "uniquecounter.sty": [
+      "uniquecounter",
+      "tex/generic/uniquecounter/uniquecounter.sty",
+      "9d11c81501953d689787ff14c073d2f1eda5874068db9e882b8dbbf9a9d863b0"
+    ],
+    "url.sty": [
+      "url",
+      "tex/latex/url/url.sty",
+      "2373f56849ac606473e77053e5c1d14c92aba312b3f684e02a130eaf36f2de47"
+    ],
+    "verbatim.sty": [
+      "tools",
+      "tex/latex/tools/verbatim.sty",
+      "e5793af81ecc114a5ae75350099049d744776a23219f53d52175a48b4b0de131"
+    ],
+    "xebabel.def": [
+      "babel",
+      "tex/generic/babel/xebabel.def",
+      "5cdffe4adb02905981a1a312a44d97f7e5599ff7f7131ac485093d5dfaac7242"
+    ],
+    "xelatex.ini": [
+      "tex-ini-files",
+      "tex/generic/tex-ini-files/xelatex.ini",
+      "1f0fd8f63b3244b8d56f245aae51f1003b9fe56599b9a60aa28bd1a9fb8b8628"
+    ],
+    "xetex.def": [
+      "graphics-def",
+      "tex/latex/graphics-def/xetex.def",
+      "41c25e424976a246eb523e4707b88f2b3361c0972a6a49a12ca8d8f676028d9a"
+    ]
+  },
+  "columns": [
+    "package",
+    "origin",
+    "sha256"
+  ],
+  "packages": {
+    "amsfonts": {
+      "files": {
+        "amsfonts.doc.tar.xz": "fe0917bf9d65d15155f287626edb17d692db7ef2e888fce30b867bb0c873b0166949b3b5f3965f70b6b237d7b874a7fd3411e53b87368acc7447dc0e8bda55f1",
+        "amsfonts.source.tar.xz": "4145ce58620f84133e8d7a7639fe376631c92398161283c69c9d1119c14e4d404ed067f2aff2fab7cc0c2249d1fcdea81591b45a1cc72bc08835b99ac8a5a6f7",
+        "amsfonts.tar.xz": "6a9f80bc8b6b2afc3ff6ad151a290743d37e10ddeaf7efa969f3fec40cab0492860496c7bf0abeb410124aeaaa15a53640017c8d12b630e68c59dfe186519e52"
+      },
+      "license": "ofl",
+      "revision": "61937"
+    },
+    "atbegshi": {
+      "files": {
+        "atbegshi.doc.tar.xz": "8f6402dd0f36d4cc4a4674c0d0b37f012a7d6e557174ca3b58a7a2b33d89475d1e47028cc39d2b77c496bfae0751275369c5f4f49cf53b8c36fb60fce47a6bd3",
+        "atbegshi.source.tar.xz": "8eee629abbe71332a00a7ffd41f8def262baef4bdfe9e314a4afa90015b30c77e291634f3e83d904646cdbe4820e3c6e0e6398383892ea26f62ad348ac2f3409",
+        "atbegshi.tar.xz": "7e03a9a73d8790f6603d53c11aacd01fb7108546e2d3b6ddbd5fce1e42d68ed9c23dfe41794b943eeea67ce0c598851132dd23faa95289789911cd059a8caad8"
+      },
+      "license": "lppl1.3",
+      "revision": "53051"
+    },
+    "atveryend": {
+      "files": {
+        "atveryend.doc.tar.xz": "5c5948ab7f0ca213bb5fe3ae056cddd392461911e2af7dfff133253f6aae970d525fc752f154921de2186c8a443fa4f90b18d23896a016ebc9ea177d6826613b",
+        "atveryend.source.tar.xz": "1ec0c4752df403e47c4f8d4186167ccb59d2269012d904e9de1ec54acacbdb84b571f5bd1e6b645f7f86972178db2793853701cfa180b66ae7edc1d1488958b2",
+        "atveryend.tar.xz": "2a546be6d2109de9db60e94bea3a63a3c7af8ae892c8540a1513fbe4bfa505dcbdde9913b7a4449727df0ccf6957f8010c5b76abd8d6310c118b269bdc7334e4"
+      },
+      "license": "lppl1.3",
+      "revision": "53108"
+    },
+    "auxhook": {
+      "files": {
+        "auxhook.doc.tar.xz": "7c4f850d93f8a6d25a35e762bdb2df26384c75ba1cbaba06806964737badb2f7c8ba3192c62df7e7f3de12c6fa117ebc525c735e696a9cafdad943a8cfeedabd",
+        "auxhook.source.tar.xz": "f378f365c8fdee267224d092b35cd2bde971302cba003edd24b3f0a06bbd59e077096580e65480cb66adc6488aefb688ea423d74334976dfc92168688514e0b4",
+        "auxhook.tar.xz": "8ea845a19818df2df7939031e7b251b4b4d99a17c0d1b8177a592275bed6efdc660266964e0639222b86cfdd897bcf13302f1477b997ea1a06179cdd44aff0d1"
+      },
+      "license": "lppl1.3",
+      "revision": "53173"
+    },
+    "babel": {
+      "files": {
+        "babel.doc.tar.xz": "c492f6d2da0a55d4de187f578279c9ec4c7dc2570b4c129b3f031f6b0a5475cabd0b528f6d53bae1c395ea875790ec1ab9fac8364d7b618012365ac057a1e0b5",
+        "babel.source.tar.xz": "c2ccfd558da2768009467fdd9bce3f676038c4b405a227a71cf2e49c5f6dbc9524b23806e1915adf8a3d8511b7478964b0e41cd51b22d208356e5b64a2177d8d",
+        "babel.tar.xz": "ec773d88ce631b47cce6543a6211d14c76568f5fcc0c52e1a4289784816eced7391b64d181abfb514102c304299fcdb72e47e8c197ca06ca2ab59aab62993635"
+      },
+      "license": "lppl1.3",
+      "revision": "65823"
+    },
+    "babel-english": {
+      "files": {
+        "babel-english.doc.tar.xz": "77d6b482407ff24095b1076673316744374e66bdbdd7ebb767ec66ccdccd6ed5bb27ecfd0796eee210f1a888c82ad2eb4b9d2142c427bff137bd139c4cc53ec3",
+        "babel-english.source.tar.xz": "ce636f5cca9aa33ad7414432fcc46fbf1873c4b1576cae8c04b8cf15381f4b6ea54e0621f297114f302ae172752282daedc0b59c15393e1071f8542ad3baf628",
+        "babel-english.tar.xz": "f570d2aae8a97ba0762fc1eab75dad1f17c4ac582a351ffeb8e56a136b789a38b7a6519247ba5981385f1a093101542942b3bd073a5097336392929ed40c9e39"
+      },
+      "license": "lppl1.3",
+      "revision": "44495"
+    },
+    "bigintcalc": {
+      "files": {
+        "bigintcalc.doc.tar.xz": "f5e7cc163157e429906489cb3cb94d8694c01be3c720e03b85bb24c7bd757391cf09e08f3d88df4ae7485978042e9d408fc5af0d93e016c82912479d40457079",
+        "bigintcalc.source.tar.xz": "e829ad1e3a118e8fd0ea0e632740ed49db65603d6fdcc7d40126a048db5cc0f73c9f4aa64d81902794ed308ca31a153044a56ef37ac179918b24be71ae168f64",
+        "bigintcalc.tar.xz": "c801e5953008e8cd8521886496238f4f7a86a6c65a160255beb3fd6a41a48dd7bfa2da438f8e1ae4c79b51f769f0e07bcaa7c3c8aa6e1204ea656aca3d1f4620"
+      },
+      "license": "lppl1.3",
+      "revision": "53172"
+    },
+    "bitset": {
+      "files": {
+        "bitset.doc.tar.xz": "a5a3ba9d27dc3d9658c1d261f798fdc5e6dc4cedd85287ef77d2a0341048d71f8575d4fbd711e499233e0991c51765953931d87d40dd22fa2a4e8ecb9f2a8dab",
+        "bitset.source.tar.xz": "40580c17ac81137d533eb013ed14bc092281b354ce42883c0a3c33ee7843be7ebed0ce642746ba9e173bedf8ee6f6c243b65e692ef2a50654ada23e323166c89",
+        "bitset.tar.xz": "b1c9121312404d3daf6907623972c35e0f36cfb4197e589bd937c145506cb5a2d9d8c1f665ae3b4d3ec093e55bb146c0b67cd0858425b704fe29989b9924ccb7"
+      },
+      "license": "lppl1.3",
+      "revision": "53837"
+    },
+    "cm": {
+      "files": {
+        "cm.doc.tar.xz": "39ccdee82d86f01e11aaeb53844639b4f976677c0baef7675817fafe4263e8e44cfec144f6fce265c9c80d9a9373a2f46ac8a55b7f20923c680eaddd0222a045",
+        "cm.tar.xz": "e65b2096ca183ca21d8ff987489223bc98750fcbaf4f9f9a9996f5153a76c5587d1ad77693234d02f80753b8b8cb86fd957514f82065bd7aab9eb64bad9003a3"
+      },
+      "license": "knuth",
+      "revision": "57963"
+    },
+    "enumitem": {
+      "files": {
+        "enumitem.doc.tar.xz": "b61f62bb0da61c7124f661739ebfaff6147d73899511d8b1a1d4b98b31bc596c3994acfd73c3c1922f5cc8a05c6a98572254067718be394c48976a10b2351503",
+        "enumitem.tar.xz": "d49701368b0ce611f5cfb52ec06616edc27b2dedb99230983ffc59c4c1eadc265a8afd3c94f1e57920de875c4ec684fec007dceca59fd4f4008bb5572c13880c"
+      },
+      "license": "mit",
+      "revision": "51423"
+    },
+    "etexcmds": {
+      "files": {
+        "etexcmds.doc.tar.xz": "841ff47f9cefecefb241cb81602b825c07d4d0eaf143343eb9bf6c35ca66194c98f851e4aa27a369d60927fe96968bf7a1c1d8dfc7bb5be092e77330ad8ac6f2",
+        "etexcmds.source.tar.xz": "057bd48b4c4455f3641c961b6337127c6f84c72dd89615197c095b13846599f1fd8016ffb7fe22be820f16f7b012ee0991d8e959e59a3393694239c1abd610e7",
+        "etexcmds.tar.xz": "b0be75d3c8eb92407f21111e6c9d397ab5de39b96b99403a149a9554eff523e99cdacc9c1c37ef47cd190487511c6fc6b7c91b617e889eac1d6d8b6aa61c0c6b"
+      },
+      "license": "lppl1.3",
+      "revision": "53171"
+    },
+    "fancyhdr": {
+      "files": {
+        "fancyhdr.doc.tar.xz": "3c3a1f01fd799b8530634ea917523f6a789f7f1b4dddf16e269ebb78ddaf749fff6ca07984044128147fbf5e568837688906c36c409688150f61490565b1a06e",
+        "fancyhdr.source.tar.xz": "57db137f52c1f93ac8cb70e234985f6290d326f073a30a2eff4806da756126238f36ee87d123dccc71d4f73968e1342006fae63a96604e2b1b858d798f42c287",
+        "fancyhdr.tar.xz": "51254df035199653a78cc06c6b62f3d9edf3fa8c78911c0c667d5043376c9d449ce5a412ffb4e9df2bbd7b7459be8bf43f5ff296015ab2b2e146673290211a3f"
+      },
+      "license": "lppl1.3",
+      "revision": "64977"
+    },
+    "firstaid": {
+      "files": {
+        "firstaid.doc.tar.xz": "da564e169ae9169b828c76f1c7299dcc44fd2588d776f8fde039429c4f9a5e18ac133c6aab61076b2a58705d31f07f63f0734e66edf5c229c6d2bfeb64eda76b",
+        "firstaid.source.tar.xz": "eb776d9961f9969a780dec2c1a1eee6f9900fd66458acf4c60f84eed94d0dc0bdf5441a2c343d0052cab9fbe8d4f643d010970c908aaa0c8041fd285cf1f87f3",
+        "firstaid.tar.xz": "52a53933022700a5713b750c3ca34afda096592da577febc7442807290a8e04da79affe217a0e10cf8ee483779e771b6f610a88b45df52822ea54acd3a45b4c7"
+      },
+      "license": "lppl1.3c",
+      "revision": "64892"
+    },
+    "gettitlestring": {
+      "files": {
+        "gettitlestring.doc.tar.xz": "f9e33fbe89df368c4c5dfd855f2fc0fa8c4d1eec5c0ab925b0a28b9f021fd2d88521895233d12783a023e40d70b05a0e849d4551f79fd4b8d0af72fb60a1af32",
+        "gettitlestring.source.tar.xz": "9bddc79e0f839a21ebb76e21e20ba5a26971f4192ebc2209468a780a15e5e5f61a328df5f033c115452751a31d1e6dc2e6e238097d2cbdbffa33f56ca420b602",
+        "gettitlestring.tar.xz": "101ad92c2fba5c43321d8e12754190e09b0442508799dbb6bac23d5cbe96c470425a4cc10a28441408ac5a1c406e18aab7567f2464e48c2692fa38af1e23a16f"
+      },
+      "license": "lppl1.3",
+      "revision": "53170"
+    },
+    "glyphlist": {
+      "files": {
+        "glyphlist.tar.xz": "c050808623d162ffbfba8742c9aee6c92555717eb3ed0a0cfb0e3cd6696c4f6d940aa494582011e6d0becc3c5572ddccac2598ac8d521b58a323768272f9125a"
+      },
+      "license": "Apache-2.0 (glyphlist.txt only)",
+      "revision": "54074"
+    },
+    "graphics": {
+      "files": {
+        "graphics.doc.tar.xz": "9ff56bfcb46f79ea455797e6582a04ce4e8539b395c988382359cdc7eff81544861b85f3b9303acf12a3f05b66aa52311d776cf3d12404b976068369f3947e08",
+        "graphics.source.tar.xz": "a23d65d454559f6f84f3a810357d31153bec5d44c8ccbf142b1ed14eeebda7cb7c385de9b5da7ce225db169f05e6d155263a097421c84af6e845b1acdbe36902",
+        "graphics.tar.xz": "e123ddcd0af8ddd37519076b86a443ff74af4da4a960446708c344a2fe75b700a4700db71414cfe06470532ef863926e5e45b9292f81dfed07f60323543e92cf"
+      },
+      "license": "lppl1.3c",
+      "revision": "64892"
+    },
+    "graphics-cfg": {
+      "files": {
+        "graphics-cfg.doc.tar.xz": "dbcfdf635c2816f305205915119e1f6acba816c17b683622a8a32c361d75338376426b258c1fa3271abc1d7ad2a520ac85092a7b3bfbac6463106449bc906ae4",
+        "graphics-cfg.tar.xz": "e1015d360b56f63f1b9790daf16e2101e6af995bd1e45288ea604ae94e20196cab22e7e54d318aa79fa386123032a928be70a57154d409321e04f03ecf97ab75"
+      },
+      "license": "pd",
+      "revision": "41448"
+    },
+    "graphics-def": {
+      "files": {
+        "graphics-def.doc.tar.xz": "b52099d553c2bdf52ddb7b50231303f106db445d58e675ad819dd0dd84750f0fc6d164fa21deb1f622644a6651e6bdbe41ad3362fb021f4a7da2e7599fe0a526",
+        "graphics-def.tar.xz": "7f811afae5119a42f97c23f65bfead8e7ba7e64796688b219eff78914115f8dbffa6e3aba97208f67d38b6463819ed2cf49e173aebcbe73aef8c2cf399ef803c"
+      },
+      "license": "lppl1.3c",
+      "revision": "64487"
+    },
+    "hycolor": {
+      "files": {
+        "hycolor.doc.tar.xz": "79e4c83b952182ea89b2ae7a1abdafd771359baadd34fce8d573d7449b24908a5bbf515d16d73fd088e7add82c143a458b2c196c125e5b492033cb36da63eb6d",
+        "hycolor.source.tar.xz": "587ca9470aaa935119d142a970931d89444d2d64ec311ba74a697fa4cd982be999e7e62ee9924dd6028f2b9411657d6b1cf4b6cb9887d08cdb0b969e8a334fd7",
+        "hycolor.tar.xz": "5269044c5b462f13c78e80d28f7237f2d6e353da98db50267a5c4f01b22d565b0300c689470f6eb1ef9af7b66c1068c1d40d7a30ae01f30e7b3649189a7e7fbd"
+      },
+      "license": "lppl1.3",
+      "revision": "53584"
+    },
+    "hyperref": {
+      "files": {
+        "hyperref.doc.tar.xz": "b54fa3cf90ad69d0aa0ac409b1372b438a1b07818d102b01e597f956d9a380fb9e99acbab14a4d87c30b5fd4343536c40b39eb4ff43e1f5a0704f31d38063f38",
+        "hyperref.source.tar.xz": "3d1637fb8d0149214d308a4c0030f70719a27ce0c0c3cee9c061d54e8607fce12257b08d2b992c6f8de9012615e91e0ae10713d18fa16e9c6dff554257490457",
+        "hyperref.tar.xz": "c30dfac04cd90487740189dca7bf596c43e6313b1382296b0f5cc4337e6504906cdb247870eb15af1fc1f8b9417dac2872ca82ec490b6e065f8148c35ecdcb21"
+      },
+      "license": "lppl1.3",
+      "revision": "65758"
+    },
+    "hyphen-base": {
+      "files": {
+        "hyphen-base.tar.xz": "63175fccf11584b6a67d8d3fbeec242a7e087bbcdab44792fd811f023fddee8576fabd4e006897e2ee8b3aa4546a82577825ddcf9ed0e1a15115b48b79120e0a"
+      },
+      "license": "hyphen.tex verbatim redistribution",
+      "revision": "66418"
+    },
+    "iftex": {
+      "files": {
+        "iftex.doc.tar.xz": "d51b452532fcffce4b1078ab26396bc4f8739e2c3025917b4ce88af2e5aecfbe0a54e481f1683afe2d25259c6f73e27be8f257beb1b599f9817dc37df427fd70",
+        "iftex.tar.xz": "ac7958c10c0cd5ee3a82273632445423c347bc9c5fc2015b97fdb7018d7a07b7e1316761698973b325314e945fba6c86be0dd49e058ecf74a55ccf2b9df8774f"
+      },
+      "license": "lppl1.3c",
+      "revision": "61910"
+    },
+    "infwarerr": {
+      "files": {
+        "infwarerr.doc.tar.xz": "2830f622e2ea8e5b3427a9d924dd5f45f0c63a8a6de82e261102ca2c3f3afd7b781a7e0d50903dc8d8c1bee0674503f3ab935fe81dd9490d4310650097c4ffa6",
+        "infwarerr.source.tar.xz": "ccc6e1f7a63c10fed449c390b2283ac44b94c33a453f1146658082c888723ad8223bea01b71545d7f57f89fb8c8373f1a8329aab7255b7d17fd36853456cfbe9",
+        "infwarerr.tar.xz": "a41fd6f2ee199e460950fdd31484be7e949a5e36ca740daaf3a1ffa01103d865f573c8ffe0859a8629456786cabf2f1751dbd828cb5d26356b1973960c854261"
+      },
+      "license": "lppl1.3",
+      "revision": "53023"
+    },
+    "intcalc": {
+      "files": {
+        "intcalc.doc.tar.xz": "f3cc5dba031957d77cdf39d902eeda96c8405efef52352109a7bfb187e363321d31120b4c66ed4b2e990fbd7085b927599a0956749e4303611cdbec5d9d7179e",
+        "intcalc.source.tar.xz": "c3fc56d3ece265756a6c19684e7c2f9717df7f65176a640bcf6fede941468c8a426abb610ebf9955de920adaf2c96165f91f7314f48701121dfc4381f921d42b",
+        "intcalc.tar.xz": "e1087a7ab3f1d695bc20435ef0bb2b806d1cca71eb792fcf46e6c2fc6d819de2ff623a65593b65d5bf228309e3e3d5210ae1fb1452356f97a5ecb45921a7ce0f"
+      },
+      "license": "lppl1.3",
+      "revision": "53168"
+    },
+    "kvdefinekeys": {
+      "files": {
+        "kvdefinekeys.doc.tar.xz": "c540045ec1c8bd7fea3000dd0ebc8adac64da7ccc24b0becb9b9c32c9dda6e5e11a77b57bee667bd2ddbddf347bd8af069907e087d543898a92ebaedf3fa4b7c",
+        "kvdefinekeys.source.tar.xz": "0944a3f6f8e8cd8c189767944a74d5dbf09fcccd94cfdd2e67018f4a3542ce2ca4b8b7e3cb440345eb299584707962ed903f2fd8c832fad6cb850b29c7a99af6",
+        "kvdefinekeys.tar.xz": "2a03840307805bd6fe30be9c108982bc472912c11c8cec25737ebc4042e48af8fe4f1a76124536874bea8c554f003a9c52b8a72d2f6900bc6872ffef8649c40e"
+      },
+      "license": "lppl1.3c",
+      "revision": "53193"
+    },
+    "kvoptions": {
+      "files": {
+        "kvoptions.doc.tar.xz": "864fd685912d7bdac610c16508efdfadf82c9c2efb8ae3c9b5a0d16c1dffd91822a1389109b3de1ce63dd74bb1aff5efa534c134ee06f1e61df9c867aeea608d",
+        "kvoptions.source.tar.xz": "38168cf3c486866ae79eac1708ed93f117187cd7404d852020cd9b70b3a518ca50d641db564d5d1d36b7e2a2c9beaab27e45abce93d01db4c37de7d9ad36bdf9",
+        "kvoptions.tar.xz": "8e4189334b66ed38279ec0deebb12769453db802b1538e8ef47598de08123006a5f65b4b86c144aba5c7ef21abb95c65196e314e4b80e9b513103354e4b29619"
+      },
+      "license": "lppl1.3",
+      "revision": "63622"
+    },
+    "kvsetkeys": {
+      "files": {
+        "kvsetkeys.doc.tar.xz": "127d4a03b26c9adb92254b08f0aac6039e39ff961539e253bccfdc1ee3598dd5e10608b8c8909708c041f5134c549f9af550bd1371a1e7b90003f77ef53bbf33",
+        "kvsetkeys.source.tar.xz": "696e78c295f0ac2a4d4c69e0d855925d46fee487da25ff238546033cae5e3b9042f66b924d1535ee41afc6142234fbef63ecf4df5b0c6c191b395109244e19e4",
+        "kvsetkeys.tar.xz": "8acc4b9069c3baadf9a9802546d636fe8268afb97416b47d79b0a0306d90104fbb86b8ec1b4492f3134357564bb81eba1ae0e84a38f5b94a556de45525777431"
+      },
+      "license": "lppl1.3",
+      "revision": "64632"
+    },
+    "l3backend": {
+      "files": {
+        "l3backend.doc.tar.xz": "9b2dbdd99c36f9003dca7d28d578fbdc12d40fdf861c04dc579f9b81ab3dba4c7ba05143ff0b024b422c4d70c068ebecbc76ce1e03edb233e248dae3d5962d74",
+        "l3backend.source.tar.xz": "fcdc5cd944e68405fed8fcb4e97d5c855de67b00e352f99fe810e5bb61cda8ac0b1c25e7e07596ddc8528177b1277bbf1deecd370a31235edc94e8a0b2235ab8",
+        "l3backend.tar.xz": "adeed96dee5075c022752def063e1602dcc59d30ff032d3da5d51fdc57fd21c881eff95bfb9c027c8edd683a1e33030c72d3dac03fc62d7f2c32f782618ef6ba"
+      },
+      "license": "lppl1.3c",
+      "revision": "65573"
+    },
+    "l3kernel": {
+      "files": {
+        "l3kernel.doc.tar.xz": "0bce2a717b743fcf28063fa5f3f67dad352060bebfce10d4dc82d3c2b691d63d3511a8f216099f8f3ef46b47d02f567cbe9aafb7451052282ae7b0abe1a1bb49",
+        "l3kernel.source.tar.xz": "6b5e60555640e0f568013e28ede3c8b914f22bb623554361a4cc68140b393234ba6cdbe0defb95e81858c0f8dbee43eaaa0e7d863a5794453f3a810c3cafb45e",
+        "l3kernel.tar.xz": "820486c9e558687307d46b7014a8465c1c64fc7ab6826ad1af3905e43923a2ccc1ab9f49eb788ef789ac066555c459d025d6e20053d3e193ac7472b2c2ae309f"
+      },
+      "license": "lppl1.3c",
+      "revision": "66099"
+    },
+    "latex": {
+      "files": {
+        "latex.doc.tar.xz": "68ecd2a5c85afe7b39402db416bb7ad0f8e5662c77d77c0839a470f3f70da65377560fbcb5a6952e997da70868533f29a4b7c65d3f7dd63db13aa95ee7159b23",
+        "latex.source.tar.xz": "59d3d31147fc8a31c6348c2a5f371cd4dc69d2367f9ced0c62150c5d14ead49b4e195c328ad4791638e61b93f69143c0c93bbed5551b31e4de1284a4aa7b6d73",
+        "latex.tar.xz": "de95ba089738862d57b1139a21da57a8263cbe9ff81a7ab43608ce23fde57b4630057a95c99ecb7be712bc864e0c07a56429019d7aa9f63c01f47a995d5d567d"
+      },
+      "license": "lppl1.3c",
+      "revision": "65161"
+    },
+    "latex-fonts": {
+      "files": {
+        "latex-fonts.doc.tar.xz": "4d3162776a17f31caa8e6a0fe05eed9447b681d77e653371cb5fa5d8dd2f01bddddc9f95ca916f233c11f8ec7d15e02fe575dc953fdd18c34ba877829a142bea",
+        "latex-fonts.tar.xz": "98549dd0c7b29511abc3a1a6b6803a86af0b48121d47e292066f3b67e4b5847efbb7025352c1ec996778c7ea3a5cba552385e9b4dfd6ab005d716f503e37a26e"
+      },
+      "license": "lppl",
+      "revision": "28888"
+    },
+    "letltxmacro": {
+      "files": {
+        "letltxmacro.doc.tar.xz": "8be12930acfaa79dbf3d7d3e0a60a518b12392c094e1dc531bfbcd8d9517d4744e99d339b3b7bcfb1e156d0ccbd17ca464126d8530e9f9c13e29d19a6aaeea99",
+        "letltxmacro.source.tar.xz": "86863fc9935ac5044f2e3b3013b0df39cfe95f54fff5c6b1af0297b828fc88353243b117caf79cafb7f8c17d9fa90b2e0e8ca753573baa06db7acb26a978f30d",
+        "letltxmacro.tar.xz": "c9c1f5c3b9aab6b31750011cd45c42bdb32ecd712ced8f8cdafe1aeca532159051d1cff1449b06e3d35fbefdd44f2332805cb1618ff1da022d405a88d600083b"
+      },
+      "license": "lppl1.3",
+      "revision": "53022"
+    },
+    "lm": {
+      "files": {
+        "lm.doc.tar.xz": "d628f4ad7288eb378df86b4593738c0f755ec6a08a762b38d7fda95b2cee163acd81fdebec7bba693380bcf3d2b2510281f349fa17ac3da1fbe9ec40106a728e",
+        "lm.tar.xz": "07448def04c2dc6805d7077b7a65b4e353c99d22d802c56ef7e147ce6a209e9b2303752b5d56763ccd44b9cccf700207e48c246b141e63deb4d1895347d6d307"
+      },
+      "license": "gfl",
+      "revision": "61719"
+    },
+    "ltxcmds": {
+      "files": {
+        "ltxcmds.doc.tar.xz": "d82f046eee3892b5a241f78b44910c801b14583cf7f9a693f861ab04d9b05e0cd7639d8f85eaf46f95d2d325688fd1ba3c76421c6ceec5969046db497b0d698f",
+        "ltxcmds.source.tar.xz": "55f04ec6375c0b38b9e9d78fb658378c0e35c9d72127495e824376b1d54155138c65f6bfa804f7795b3a4514fbf1c5a7505e7500f51decb9b4d7c65b47d2909b",
+        "ltxcmds.tar.xz": "052303cd90b960cc5a9bf89c8938af95d8959ba6bdc603b4d53b68666b443b620417c9ec4ac65867b04eae8cb0a88940f905eac78d2c3718ce7a40ea249c9f94"
+      },
+      "license": "lppl1.3",
+      "revision": "56421"
+    },
+    "pdfescape": {
+      "files": {
+        "pdfescape.doc.tar.xz": "d95aa97463b20c178a04f9f2cb71011985eb5242ec620adb9911bb5f1103f71e9fb0feca5704a9339b9490a71ed67c8c038efcf6cf43e16fcd20ba2eaeff8161",
+        "pdfescape.source.tar.xz": "b6edb668b4803c91288b0f149e2700213ecab7725310d7d4bf499cf557590cd4356d9c79a6bfaf17a50ce85f4951a1e996ccf6725ea6da000f0c316f5a0466d4",
+        "pdfescape.tar.xz": "ca908d58a9a0c0094fcd9bad550bf493a0dbea9e90702534a7418f9a5f506f5cedd42663f154bd227349e4e57e223b6360871bdc995eaea221c07cccaa780327"
+      },
+      "license": "lppl1.3",
+      "revision": "53082"
+    },
+    "pdftexcmds": {
+      "files": {
+        "pdftexcmds.doc.tar.xz": "a16db56366e80b1694b78919a245336c37690ea9a1305a606a3bfa85a73c854e92d1cd8b9ddb0bdfdea82f1ef684d06d8b4649e4111c39f24f321dbcb01aa036",
+        "pdftexcmds.source.tar.xz": "f3e62a5f9029f71c652105b137048cef4f5562dd0848bb7a94d251e2af579c394322a70f40aadbed3ac56312005d59124ef3fd5a2436127a72c430d344ecede1",
+        "pdftexcmds.tar.xz": "91054b61b76382813d80e873d908cc07f8571b7651f49a3dc3e87063507af43bf31107c34187b703b0c4462eafe0cd605159803c72cbf2821cf6ab3afb78fc6d"
+      },
+      "license": "lppl1.3c",
+      "revision": "55777"
+    },
+    "preprint": {
+      "files": {
+        "preprint.doc.tar.xz": "b5e5fa40832249c5a0faa24c26e8b3a2a73036ef007dd3a61adb6a7989926c80e018fba52a66078c3d7b39e76901cc041ebcb9985ff29b53ade2c057abaf1376",
+        "preprint.source.tar.xz": "a7fe23d21dfee4071285ac0ca77a0b8936e8c149b804e9fc19e42cb5fa5eeac23ef3ed59e0433a965ec6203a1b031d2a76975248e624a6452e8fe6ea016be1c9",
+        "preprint.tar.xz": "66ef40f1f9bc1ef3348923e781ad92dd0174b9c45e16c97662f30971a449dd74580391e1f23fed031a41995e65ff90a6785328de0372cea53e3ce946da469d60"
+      },
+      "license": "LPPL-1.0-or-later (fullpage only)",
+      "revision": "30447"
+    },
+    "refcount": {
+      "files": {
+        "refcount.doc.tar.xz": "5324828978e3c8c14e9a28b86cbf87de175b9908f460ce6090bf19944557cfe82b112c6543d2878b54f4a16b1a9f3f3ffc66eddf1234c04b8852dbfa3ebaf27e",
+        "refcount.source.tar.xz": "26c03363bd65be818d05792fc1c7e3a2e7e747a49382562eeebaefac35d5b4143b86bd46fce97fd4aa0f162ce7a1399e200f2593b3920091159bcfa08f0f8781",
+        "refcount.tar.xz": "da914e64de5b70e124d9eb62148f5650c9445d2fdb94272ce622478b9aa50a4c7625be9c2152fffe9ff9fd87ee19319a0bc31ec5fd82839a479faec687de4af4"
+      },
+      "license": "lppl1.3",
+      "revision": "53164"
+    },
+    "rerunfilecheck": {
+      "files": {
+        "rerunfilecheck.doc.tar.xz": "7c570d38c989aaeb7db5271501c5384ba8b8601396f629d7ffee32baaf1c289592bb5d69d2cb2784cfb2008fdc047098d43dc20803e4b90eac59848c15dd0cb7",
+        "rerunfilecheck.source.tar.xz": "2d987c01bc0f67708080d4578f308444ed3220a37ee11ef1a95c2a9bfa0ab49a46ab46d291153f0c748935f473124d70212a821233b22f1e606be6183e4afe81",
+        "rerunfilecheck.tar.xz": "464daf4ee4f443f4ff329e28b928df94e83e83696e3e5604de7b51beb61c25a0ce50dc00b35d2cc8d0cabb32d10bc28c3c06069f5dd7eafd9fdb2d44a3adf313"
+      },
+      "license": "lppl1.3c",
+      "revision": "63869"
+    },
+    "stringenc": {
+      "files": {
+        "stringenc.doc.tar.xz": "a4f182559d37e45ca8b6c50656d2d520e3f0bf1ab63dc6477cd6e3abe6cbb5c4b89d779c380997b167019aae6fb12ae68d5fe37ea0c08945e3383f5d9905bf31",
+        "stringenc.source.tar.xz": "3febbaa990eb691af640df745f36e289a7f2bfe6f52259d6693c6c9991d719e79edbd14b35c1eba5a9033b203531fceb4164303bd6a3dbab7238b814bdb5eda6",
+        "stringenc.tar.xz": "a776ddb2378bea0880d7c17e1a87db5f66645c5856243e49de1c56bc427213098afbca34773a44ad955a0014b969c59454d3a0c0ec371d213481668f5f784ca4"
+      },
+      "license": "lppl1.3",
+      "revision": "52982"
+    },
+    "tex-ini-files": {
+      "files": {
+        "tex-ini-files.doc.tar.xz": "c44315e35793a1e77b621af53061c25605fbc5ffce2f07fe52bc5e58f4db0e9252cdb1935c14d8dc632bf1b84c18f3ec18506c5415831ad230c7a314f4f7b670",
+        "tex-ini-files.tar.xz": "c053ad3aaa49224f26999112b3f5f28eb6ba34cd130cb54ab5ce67971632d41a8470c361e4471f9d75831d230737a0197186b05c25a9b401286bb4d5525b12a2"
+      },
+      "license": "pd",
+      "revision": "40533"
+    },
+    "titlesec": {
+      "files": {
+        "titlesec.doc.tar.xz": "04ca9fb221b3c0c83ef5c3728b9a40eb46a4899b83837c90017c5436468c02740dfb861abb42e9987dabf63858730f4accbf060c67ee8954ed7481f334443798",
+        "titlesec.tar.xz": "50af3f379bedf55c3c53809dfa5dfa8fa4ed072e232dde83f4a257b12d7b4bf06f041eb6891b95fd0efdf9420a5d252cb9688c28b91161036eee7f45516a8b86"
+      },
+      "license": "mit",
+      "revision": "59845"
+    },
+    "tools": {
+      "files": {
+        "tools.doc.tar.xz": "c47db012171f64b2b8554a00397b7fe0b5d262510fecd3171ef1525eb2f1a2113c24b85458e3762d6f908a0617414bcb07eb5cbc14108c8be84c6b5f90ed3ea9",
+        "tools.source.tar.xz": "952c2fa3d0fdd06d784c9b577cb311d7910b807b8a8126915844baf582d2c7eaea6a984db7648d9d66ad104fe47ed96f88a80bc5a6c1b9d1e6dec07ae3a0abe6",
+        "tools.tar.xz": "f82eb761a74b85924fa51fee338e3c911545e4f96ef2ee78a236f5c10d6d566184b40bf46d2924650cc57ab4e3df94cff1e78ea1d196bd280dd2191b4ead01c5"
+      },
+      "license": "lppl1.3c",
+      "revision": "64892"
+    },
+    "unicode-data": {
+      "files": {
+        "unicode-data.doc.tar.xz": "1219c454df7b3645b97a5fe6621c9666b3784297f26e0ff63696ddf7835f326b4a189a6a890b2416f12f29fd4b40de295c042a8d9b326cb7e22152b7b8f6ab79",
+        "unicode-data.tar.xz": "64309fd507c7705b2ad0b78ef3b5c17c2891ffce3d9de34d4fe8380a61f80542dead54984293caec516f815de69b2d89e0bee930d979a87af6a187693e2c87b5"
+      },
+      "license": "lppl1.3c",
+      "revision": "64423"
+    },
+    "uniquecounter": {
+      "files": {
+        "uniquecounter.doc.tar.xz": "4dc74aabd9288ae881c4513886ff917e1e8bf08446d3b34c946bded6a6fa71ea7b6786bf432fec2661cd1db1af6b5875ab329708cc3c443499b83b0325645d0f",
+        "uniquecounter.source.tar.xz": "caac3c3445b2b9301d46ca94744eb600cc45b79f6946065f036f412d2d1b41716864d61e0cfb9e9d32ab8dbf870e5f4e302c96b388d680badb13c52821f7722e",
+        "uniquecounter.tar.xz": "9769fcfd787f210e0653c971872aaad6e0ef1e5a066e392e9d599f8fc11ab9f6587d21db1100b643d09d4850cfbfbbc1d32f01fd1e86aedab8c92da4f5a7d614"
+      },
+      "license": "lppl1.3",
+      "revision": "53162"
+    },
+    "url": {
+      "files": {
+        "url.doc.tar.xz": "65596e0ce813233491959ef161be8570450c6c71c787b3253d0bce503558e63902137a6d337ad1e7cd2499feacbba4a93b7b75559750d05d7898ff2527f1240c",
+        "url.tar.xz": "164fb94cb128e997031bfdf8c602892d78813694f39f4b95bfead8a5b7e3cd9a0d9596dbe697e012bdf84b89c2551c2f2f1c7f99d4543e357edfaf2076b9cfba"
+      },
+      "license": "lppl",
+      "revision": "32528"
+    },
+    "xetex": {
+      "files": {
+        "xetex.doc.tar.xz": "31f03ee1ae00bc7883109ab7b7374feedc384d86b491873e90797658eae12299dd60b95edc1c86f1faa61a0b7a952cca23993e991863b37e49c27afd6c21c034",
+        "xetex.tar.xz": "e9f0aebda0a7fb36e2cbce4dd49e965335438c4ebf2d41eb8e19eabe29617239dd67e7e3433a8c75fd40f072a2c6753a7d0762afd34fca4130929e51888aaabf"
+      },
+      "license": "x11",
+      "revision": "62387"
+    }
+  }
+}

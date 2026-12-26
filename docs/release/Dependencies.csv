@@ -1,0 +1,65 @@
+Component,Version or revision,License or review,Source / scope
+react,19.3.1,MIT,package-lock.json / bundled JS
+react-dom,19.3.1,MIT,package-lock.json / bundled JS
+scheduler,0.28.0,MIT,package-lock.json / bundled JS
+@dnd-kit/core,6.3.1,MIT,package-lock.json / bundled JS
+@dnd-kit/utilities,3.2.2,MIT,package-lock.json / bundled JS
+@dnd-kit/sortable,10.0.0,MIT,package-lock.json / bundled JS
+@dnd-kit/accessibility,3.1.1,MIT,package-lock.json / bundled JS
+tslib,2.9.1,0BSD,package-lock.json / bundled JS
+lucide-react,1.96.0,ISC + MIT,package-lock.json / bundled JS
+zod,4.6.7,MIT,package-lock.json / bundled JS
+pdfjs-dist,5.4.624,Apache-2.0,package-lock.json / bundled JS
+"Resume Studio, icon, sample",3.0 (4),Owner approval required,Candidate source
+Resume template,adapted,MIT,macos/release/notices/Template.txt
+Node.js,22.17.0,MIT + incorporated notices,Node.txt / arm64 official archive
+Tectonic,0.17.0,"HOLD: mixed, includes GPL-2.0-or-later",QA only / other edition supplied separately
+Apple system frameworks and Swift runtime,macOS 15+,platform-provided,not bundled
+Generated TeX configuration and one-space metric,1,project source,macos/release/tex.py
+amsfonts,61937,ofl,TeX Live 2022 final / TeX-inventory.json
+atbegshi,53051,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+atveryend,53108,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+auxhook,53173,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+babel,65823,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+babel-english,44495,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+bigintcalc,53172,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+bitset,53837,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+cm,57963,knuth,TeX Live 2022 final / TeX-inventory.json
+enumitem,51423,mit,TeX Live 2022 final / TeX-inventory.json
+etexcmds,53171,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+fancyhdr,64977,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+firstaid,64892,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+gettitlestring,53170,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+glyphlist,54074,Apache-2.0 (glyphlist.txt only),TeX Live 2022 final / TeX-inventory.json
+graphics,64892,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+graphics-cfg,41448,pd,TeX Live 2022 final / TeX-inventory.json
+graphics-def,64487,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+hycolor,53584,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+hyperref,65758,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+hyphen-base,66418,hyphen.tex verbatim redistribution,TeX Live 2022 final / TeX-inventory.json
+iftex,61910,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+infwarerr,53023,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+intcalc,53168,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+kvdefinekeys,53193,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+kvoptions,63622,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+kvsetkeys,64632,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+l3backend,65573,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+l3kernel,66099,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+latex,65161,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+latex-fonts,28888,lppl,TeX Live 2022 final / TeX-inventory.json
+letltxmacro,53022,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+lm,61719,gfl,TeX Live 2022 final / TeX-inventory.json
+ltxcmds,56421,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+pdfescape,53082,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+pdftexcmds,55777,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+preprint,30447,LPPL-1.0-or-later (fullpage only),TeX Live 2022 final / TeX-inventory.json
+refcount,53164,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+rerunfilecheck,63869,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+stringenc,52982,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+tex-ini-files,40533,pd,TeX Live 2022 final / TeX-inventory.json
+titlesec,59845,mit,TeX Live 2022 final / TeX-inventory.json
+tools,64892,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+unicode-data,64423,lppl1.3c,TeX Live 2022 final / TeX-inventory.json
+uniquecounter,53162,lppl1.3,TeX Live 2022 final / TeX-inventory.json
+url,32528,lppl,TeX Live 2022 final / TeX-inventory.json
+xetex,62387,x11,TeX Live 2022 final / TeX-inventory.json

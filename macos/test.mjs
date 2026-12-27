@@ -33,6 +33,8 @@ test("packaged server lifecycle", { timeout: 20000 }, async (t) => {
         env: {
           PATH: "/usr/bin:/bin",
           HOME: project,
+          STUDIO_TECTONIC: process.env.STUDIO_TECTONIC,
+          STUDIO_TEX_BUNDLE: process.env.STUDIO_TEX_BUNDLE,
           TECTONIC_CACHE_DIR: join(project, "cold"),
           PORT: String(port),
           STUDIO_DATA: folder,
@@ -100,7 +102,7 @@ test("packaged server lifecycle", { timeout: 20000 }, async (t) => {
   const starter = await (
     await fetch(url + "/api/starter", { headers: { cookie } })
   ).json();
-  assert.equal(starter.name.text, "Sky Thistledown");
+  assert.equal(starter.name.text, "");
   // Start a real save, then drop the launcher's end of the pipe mid-request.
   const library = await (
     await fetch(url + "/api/library", { headers: { cookie } })

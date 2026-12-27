@@ -127,7 +127,7 @@ if __name__ == '__main__':
         staging.mkdir()
         try:
             build(Path(tmp), staging)
-            final = root / 'release' / '3.0-build-7'
+            final = root / 'release' / '3.0-build-8'
             if final.exists():
                 final = final.with_name(final.name + '-' + Path(tmp).name)
             staging.rename(final)

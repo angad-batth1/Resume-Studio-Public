@@ -8,7 +8,8 @@ Editing a résumé for a particular job often means maintaining several copies o
 
 ## What you can do
 
-- Start with a blank résumé, duplicate a version, or import a supported LaTeX or JSON document.
+- Preview six templates in New Résumé, including a blank Jake’s Resume and five fictional examples. Replace all sample details and metrics before applying.
+- Start completely empty, duplicate a version, or import a supported LaTeX or JSON document.
 - Reorder sections and entries, format text, attach links and adjust margins, font size and spacing.
 - Click a matching field in the PDF preview to edit it. Check page count before exporting.
 - Search documents, organize folders, archive drafts and restore items from Trash.
@@ -16,7 +17,7 @@ Editing a résumé for a particular job often means maintaining several copies o
 
 ## Which version should I use?
 
-The **3.0 build 7 beta** targets Apple Silicon Macs running macOS 15 or later. It is ad hoc signed and unnotarized. With consent, setup downloads about 39 MB once. Public distribution is pending approval and independent testing. See the [release audit](docs/release/DMG-AUDIT.md) and [installation instructions](docs/release/GITHUB-RELEASE.md).
+The **3.0 build 8 beta** targets Apple Silicon Macs running macOS 15 or later. It is ad hoc signed and unnotarized. With consent, setup downloads about 39 MB once. Public distribution is pending approval and independent testing. See the [release audit](docs/release/DMG-AUDIT.md) and [installation instructions](docs/release/GITHUB-RELEASE.md).
 
 The [build 4 manifest](RELEASE-MANIFEST.md) describes historical ZIPs with a different launcher, packaging recipe and import checks. Its hashes and testing results apply only to those ZIPs.
 

@@ -54,11 +54,6 @@ try {
   copyFileSync("template.txt", join(resources, "template.txt"));
   cpSync("dist", join(resources, "dist"), { recursive: true });
   writeFileSync(join(resources, "config.json"), JSON.stringify({ port: 4187 }));
-  mkdirSync(join(resources, "examples"));
-  copyFileSync(
-    "examples/starter.tex",
-    join(resources, "examples/starter.tex"),
-  );
   if (standalone) run("python3", "macos/standalone.py", contents);
   else bundleRuntime(contents, tectonic);
   const fixture = join(staging, "fixture");

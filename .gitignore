@@ -103,6 +103,7 @@
 !/setup.ts
 !/src/Appearance.tsx
 !/src/Editor.tsx
+!/src/Gallery.tsx
 !/src/Home.tsx
 !/src/Preview.tsx
 !/src/api.ts
@@ -113,10 +114,12 @@
 !/src/model.ts
 !/src/parser.ts
 !/src/style.css
+!/src/templates.ts
 !/src/ui.tsx
 !/template.txt
 !/tests/browser.ts
 !/tests/library.ts
 !/tests/studio.test.ts
+!/tests/templates.test.ts
 !/tests/workflows.ts
 !/tsconfig.json

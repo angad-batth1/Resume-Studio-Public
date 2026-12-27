@@ -1,3 +1,4 @@
+import { Gallery, createResume } from "./Gallery";
 import {
   useState,
   useRef,
@@ -30,7 +31,6 @@ import {
   Undo2,
   Tags,
   FileText,
-  FilePlus2,
   Settings2,
   FolderOpen,
   X,
@@ -43,7 +43,6 @@ import {
   SquareArrowOutUpRight,
 } from "lucide-react";
 import {
-  blankJake,
   clone,
   patchMeta,
   purge,
@@ -123,7 +122,7 @@ function Thumb({ doc, time }: { doc: Doc; time: string }) {
   );
 }
 
-function Dialog({
+export function Dialog({
   children,
   close,
   submit,
@@ -143,7 +142,7 @@ function Dialog({
   }, []);
   return (
     <dialog
-      className="lib-dialog"
+      className={title === "New résumé" ? "lib-dialog gallery" : "lib-dialog"}
       ref={dialog}
       onCancel={(e) => {
         e.preventDefault();
@@ -299,12 +298,7 @@ export function Home({
             : lib.folders.map((f) => (f.id === id ? { id, name } : f));
         commit({ ...lib, folders });
       } else if (action === "New résumé") {
-        const doc: Doc =
-          kind === "blank"
-            ? blankJake(name)
-            : kind === "jake"
-              ? await (await api("starter")).json()
-              : clone(active.find((d) => d.id === kind)!);
+        const doc = createResume(kind, name, active);
         await navigate(doc.id, { ...doc, title: name }, folder?.id);
       } else if ("doc" in dialog) {
         const doc = dialog.doc;
@@ -1029,42 +1023,7 @@ export function Home({
             </label>
           )}
           {dialog.action === "New résumé" && (
-            <>
-              <div className="template-options">
-                <button
-                  type="button"
-                  aria-pressed={kind === "blank"}
-                  onClick={() => choose("blank")}
-                >
-                  <FilePlus2 />
-                  Blank Jake’s Resume
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={kind === "jake"}
-                  onClick={() => choose("jake")}
-                >
-                  <FileText />
-                  Sky Thistledown example
-                </button>
-              </div>
-              {active.length > 0 && (
-                <label>
-                  Or duplicate an existing résumé
-                  <select
-                    value={["blank", "jake"].includes(kind) ? "" : kind}
-                    onChange={(e) => choose(e.target.value || "blank")}
-                  >
-                    <option value="">Choose a résumé…</option>
-                    {active.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-            </>
+            <Gallery kind={kind} choose={choose} docs={active} />
           )}
           {error && (
             <p className="bad" role="alert">

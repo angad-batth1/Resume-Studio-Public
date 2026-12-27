@@ -19,6 +19,7 @@ import { z } from "zod";
 import { parse } from "./src/parser.ts";
 import { generate } from "./src/latex.ts";
 import {
+  blankJake,
   newMetadata,
   library,
   readLibrary,
@@ -38,7 +39,7 @@ function reference(filename: string, title: string) {
     .doc;
 }
 function starter() {
-  return reference("starter", "Sky Thistledown");
+  return blankJake("Untitled résumé");
 }
 function store(state: Library) {
   mkdirSync(dir, { recursive: true, mode: 0o700 });

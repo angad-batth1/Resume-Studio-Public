@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   writeFileSync,
@@ -26,6 +27,18 @@ const { port } = server.address();
 server.close();
 try {
   cpSync("Resume Studio.app", app, { recursive: true });
+  const beta = existsSync(join(app,"Contents/Resources/runtime.json"));
+  if (beta) {
+    // Exercise first-launch checks with the same verified archive cache as test:dmg.
+    const runtime = join(root,"Resume Studio Public Runtime/7");
+    const resources = join(app,"Contents/Resources");
+    const plan = JSON.parse(readFileSync(join(resources,"runtime.json")));
+    for (const [url] of Object.values(plan.archives)) {
+      const name = url.split("/").pop();
+      cpSync(join("tmp/public-inputs",name),join(runtime,"downloads",name));
+    }
+    execFileSync(process.execPath,[join(resources,"setup.mjs"),"install",runtime]);
+  }
   writeFileSync(
     config,
     JSON.stringify({
@@ -49,6 +62,7 @@ try {
     (process.arch === "arm64" ? "arm64" : "x86_64") + "-apple-macos15.0",
     "-D",
     "DESKTOP_TEST",
+    ...(beta ? ["-D", "BETA"] : []),
     "macos/Launcher.swift",
     "macos/DesktopTest.swift",
     "-o",

@@ -20,11 +20,9 @@ import {
   CodeXml,
   Braces,
   CheckCheck,
-  FilePlus2,
   FolderOpen,
 } from "lucide-react";
 import {
-  blank,
   clone,
   newMetadata,
   patchMeta,
@@ -35,7 +33,6 @@ import {
   type Library,
 } from "./model";
 import {
-  api,
   download,
   initial,
   Saver,
@@ -47,7 +44,8 @@ import { Preview } from "./Preview";
 import { Editor } from "./Editor";
 import "./style.css";
 import "./library.css";
-import { Home } from "./Home";
+import { Gallery, createResume } from "./Gallery";
+import { Home, Dialog } from "./Home";
 import { Appearance, persistSettings, type Mode } from "./Appearance";
 import { desktop, useCommands, nativeFile, press } from "./desktop";
 
@@ -268,21 +266,25 @@ function Workspace({
   function add(doc: Doc) {
     void navigate(doc.id, doc, lib.metadata[current.id].folder);
   }
-  function name(action: "Rename" | "Duplicate" | "New") {
+  const [creating, create] = useState(false);
+  const [titleText, setTitle] = useState("");
+  const [kind, choose] = useState("blank");
+  function newResume() {
+    setTitle("Untitled résumé");
+    choose("blank");
+    create(true);
+  }
+  function name(action: "Rename" | "Duplicate") {
     const title = prompt(
       action + " résumé",
-      action === "Rename"
-        ? current.title
-        : action === "New"
-          ? "Untitled"
-          : current.title + " copy",
+      action === "Rename" ? current.title : current.title + " copy",
     )?.trim();
     if (!title) return;
     if (title.length > 120) return alert("Use at most 120 characters.");
     if (action === "Rename") {
       draft.title = title;
       save();
-    } else add(action === "New" ? blank(title) : { ...clone(current), title });
+    } else add({ ...clone(current), title });
   }
   async function upload(file: File) {
     try {
@@ -301,7 +303,7 @@ function Workspace({
     undo: () => history(),
     redo: () => history(true),
     save: () => void window.studioFlush?.(),
-    new: () => name("New"),
+    new: newResume,
     import: () => input.current?.click(),
     find: () => {
       find(true);
@@ -329,6 +331,32 @@ function Workspace({
   const failed = saved.startsWith("Save failed");
   return (
     <>
+      {creating && (
+        <Dialog
+          title="New résumé"
+          busy={false}
+          close={() => create(false)}
+          submit={() => {
+            if (!titleText.trim()) return alert("Enter a name.");
+            add(createResume(kind, titleText.trim(), lib.docs));
+          }}
+        >
+          <label>
+            Document name
+            <input
+              required
+              maxLength={120}
+              value={titleText}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </label>
+          <Gallery
+            kind={kind}
+            choose={choose}
+            docs={lib.docs.filter((d) => visible(lib, d.id))}
+          />
+        </Dialog>
+      )}
       <header>
         <button
           title="Document library"
@@ -384,21 +412,9 @@ function Workspace({
                 </button>
               ))}
             <hr />
-            <button onClick={() => name("New")}>
+            <button onClick={newResume}>
               <Plus />
               New résumé
-            </button>
-            <button
-              onClick={async () => {
-                try {
-                  add(await (await api("starter")).json());
-                } catch {
-                  alert("Place starter.tex in examples first.");
-                }
-              }}
-            >
-              <FilePlus2 />
-              Sky Thistledown starter
             </button>
             <button onClick={() => input.current?.click()}>
               <Upload />

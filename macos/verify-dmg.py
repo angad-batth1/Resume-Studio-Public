@@ -67,7 +67,7 @@ def verify(work):
         else:
             raise TimeoutError('No cold-start thumbnail')
         state = json.loads((data / 'studio.json').read_text())
-        require(len(state['docs']) == 1 and state['docs'][0]['name']['text'] == 'Sky Thistledown', 'First run')
+        require(len(state['docs']) == 1 and state['docs'][0]['name']['text'] == '', 'First run')
         print('Native first launch and offline thumbnail passed', flush=True)
     finally:
         if gui.poll() is None:

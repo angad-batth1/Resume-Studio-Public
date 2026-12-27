@@ -41,7 +41,10 @@ export async function workflows(p: Page) {
     assert.equal(await inputs.count(), values.length);
     for (const [i, value] of values.entries()) await inputs.nth(i).fill(value);
   };
-  await doc("New résumé", "Contact first");
+  await doc("New résumé");
+  await click("Completely empty");
+  await p.locator("dialog input").fill("Contact first");
+  await click("Create");
   await click("Add contact");
   await fields(p.locator(".contact"), ["Test", "https://example.com"]);
   await compiled();

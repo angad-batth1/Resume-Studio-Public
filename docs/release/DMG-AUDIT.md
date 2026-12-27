@@ -1,6 +1,6 @@
-# Resume Studio 3.0 beta 7
+# Resume Studio 3.0 beta 8
 
-Local candidate only. No upload, notarization or permission to distribute. Build 6 remains a separate historical candidate. See [reproduction](REBUILD.md), [license scope](COMPLIANCE.md) and [release text](GITHUB-RELEASE.md).
+Local candidate only. No upload, notarization or permission to distribute. Build 7 remains a separate historical candidate. See [reproduction](REBUILD.md), [license scope](COMPLIANCE.md) and [release text](GITHUB-RELEASE.md).
 
 ## Release controls
 

@@ -13,6 +13,7 @@ import {
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { chromium } from "playwright-core";
+import { templates } from "../src/templates.ts";
 import { generate } from "../src/latex.ts";
 import { parse } from "../src/parser.ts";
 import { type Library, library } from "../src/model.ts";
@@ -237,17 +238,23 @@ try {
     await btn("Open Application").waitFor();
     await click("All Documents");
     await click("New Résumé");
-    await click("Sky Thistledown example");
-    await form("Sky sample");
+    await p.locator(".gallery-grid img").nth(5).waitFor();
+    assert.equal(await p.locator(".gallery-grid img").count(), 6);
+    await click("Software Engineer — MIT");
+    await p.screenshot({ path: "tmp/gallery.png" });
+    await click("Full-size preview");
+    await p.locator(".gallery-full img").waitFor();
+    await click("All templates");
+    await form("MIT sample");
     await compiled();
-    assert.match(await p.locator(".stack").innerText(), /Sky Thistledown/i);
+    assert.match(await p.locator(".stack").innerText(), /Iris Vale/i);
     await click("Library");
     for (const [label, extension] of [
       ["Export PDF", "pdf"],
       ["Export LaTeX", "tex"],
       ["Export JSON", "json"],
     ]) {
-      await click("Actions for Sky sample");
+      await click("Actions for MIT sample");
       const buffer = await download(label);
       if (extension === "pdf") {
         assert.equal(buffer.subarray(0, 4).toString(), "%PDF");
@@ -260,7 +267,29 @@ try {
       ).setFiles({ name: "copy." + extension, mimeType: "text/plain", buffer });
       await form("Imported " + extension);
       await compiled();
-      assert.match(await p.locator(".stack").innerText(), /Sky Thistledown/i);
+      assert.match(await p.locator(".stack").innerText(), /Iris Vale/i);
+      await click("Library");
+    }
+    for (const t of templates.slice(2)) {
+      await click("New Résumé");
+      await click(t.title + " — " + t.school);
+      await click("Full-size preview");
+      await p.locator(".gallery-full img").waitFor();
+      await form(t.title);
+      await compiled();
+      if (!(await p.getByLabel("Full name").isVisible()))
+        await p.locator(".personal .headingButton").click();
+      assert.equal(
+        await p.getByLabel("Full name").inputValue(),
+        t.make().name.text,
+      );
+      await p.getByLabel("Full name").fill("Sample Edit");
+      await p.waitForFunction(() =>
+        /sampleedit/i.test(
+          document.querySelector(".stack")!.textContent!.replace(/\s/g, ""),
+        ),
+      );
+      await compiled();
       await click("Library");
     }
     await click("Grid view");

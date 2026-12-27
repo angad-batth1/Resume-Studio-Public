@@ -53,7 +53,7 @@ def audit(app):
         for line in sp.check_output(['otool', '-L', path]).splitlines()[1:]:
             require(line.strip().startswith((b'/usr/lib/', b'/System/Library/')), 'External dependency')
     names = {'backend/service.mjs', 'dist/index.html', 'ResumeStudio.icns', 'template.txt',
-             'examples/starter.tex', 'config.json', 'runtime.json', 'setup.mjs'}
+             'config.json', 'runtime.json', 'setup.mjs'}
     require(json.loads((resources / 'config.json').read_bytes()) == {'port':4187}, 'Config')
     for pattern in ('index-*.css', 'index-*.js', 'pdf.worker.min-*.mjs'):
         asset, = (resources / 'dist/assets').glob(pattern)
@@ -73,7 +73,6 @@ def audit(app):
         require(key in expected and path.is_file() and path.stat().st_nlink == 1, 'Unexpected file ' + key)
         manifest[key] = scan(path)
     require(manifest.keys() == expected, 'Incomplete bundle')
-    for name in ('examples/starter.tex', 'template.txt'):
-        require((resources / name).read_bytes() == Path(name).read_bytes(), 'Unexpected template')
+    require((resources / 'template.txt').read_bytes() == Path('template.txt').read_bytes(), 'Unexpected template')
     print('Audited', len(manifest), 'files in', app.name, flush=True)
     return manifest

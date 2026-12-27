@@ -487,29 +487,126 @@ div.lib-nav {
   font-size: 14px;
   border: 1px solid var(--stroke);
 }
-.template-options {
-  display: flex;
+.lib-dialog.gallery {
+  width: 780px;
+  padding: 20px 24px;
+  max-height: calc(100dvh - 50px);
+}
+.gallery form {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 12px;
-  margin-top: 20px;
 }
-.template-options button {
+.gallery label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.gallery input {
   flex: 1;
-  flex-direction: column;
-  height: 70px;
+  margin: 0;
+}
+.gallery-tools {
+  display: flex;
+  gap: 8px;
+}
+.gallery-tools button,
+.gallery-tools select {
+  background: var(--button);
   border: 1px solid var(--edge);
-  padding: 8px;
+  color: var(--ink);
   font-size: 13px;
+  margin: 0;
 }
-.template-options svg {
-  width: 24px;
-  height: 24px;
+.gallery-tools select {
+  width: 200px;
+  margin-left: auto;
 }
-.template-options button[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: var(--accent);
+.gallery-tools button[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+.gallery-grid,
+.gallery-full {
+  background: var(--desk);
+  border-radius: 11px;
+  overflow: auto;
+  padding: 14px;
+  height: clamp(270px, calc(100dvh - 315px), 580px);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.gallery-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 10px 0 51px;
+}
+.gallery-sheet {
+  height: clamp(119px, calc(50dvh - 238px), 205px);
+  aspect-ratio: 17/22;
+  background: white;
+  display: grid;
+  place-items: center;
+  color: #62626a;
+  box-shadow: 0 2px 8px #0002;
+}
+.gallery-card:has([aria-pressed="true"]) .gallery-sheet {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.gallery-sheet button {
+  position: relative;
+  z-index: 1;
+  color: #333;
+  background: white;
+}
+.gallery-sheet img {
+  width: 100%;
+}
+.gallery-card > button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: end;
+  gap: 0;
+  padding-bottom: 5px;
+  color: var(--ink);
+  white-space: normal;
+}
+.gallery-card:has([aria-pressed="true"]) {
   background: var(--soft);
+  border-radius: 9px;
 }
-
+.gallery-card button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--accent);
+}
+.gallery-card button span {
+  font-size: 12px;
+  color: var(--mute);
+  font-weight: 400;
+}
+.gallery-full img {
+  display: block;
+  width: 100%;
+  min-width: 612px;
+  box-shadow: 0 2px 8px #0002;
+}
+.gallery-note {
+  font-size: 12px;
+  color: var(--mute);
+  margin: 0;
+}
+.gallery .flex {
+  margin: 0;
+}
 @media (max-width: 1050px) {
   .lib-bar {
     gap: 6px;

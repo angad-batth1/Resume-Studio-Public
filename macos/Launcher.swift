@@ -33,7 +33,7 @@ final class Launcher: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
     }
 
     #if DESKTOP_TEST
-    private let support = Bundle.main.bundleURL.deletingLastPathComponent()
+    private let support = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("profile")
     #else
     private let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("Resume Studio Public", isDirectory: true)
@@ -68,7 +68,9 @@ final class Launcher: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
             origin = URL(string: "http://127.0.0.1:\(config.port)/")!
             let data = support.appendingPathComponent("data", isDirectory: true)
             let files = FileManager.default
-            guard files.isReadableFile(atPath: data.appendingPathComponent("studio.json").path) else {
+            // Never recreate a missing library in a previously used profile.
+            let firstRun = !files.fileExists(atPath: support.path)
+            guard firstRun || files.isReadableFile(atPath: data.appendingPathComponent("studio.json").path) else {
                 return fail("Check your library at \(data.path). Restore a verified backup if it is missing.")
             }
             let bin = Bundle.main.executableURL!.deletingLastPathComponent()
@@ -80,7 +82,8 @@ final class Launcher: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
                 "PATH": "/usr/bin:/bin", "HOME": NSHomeDirectory(), "TMPDIR": NSTemporaryDirectory(),
                 "PORT": String(config.port), "STUDIO_DATA": data.path,
                 "STUDIO_DIST": resources.appendingPathComponent("dist").path,
-                "STUDIO_REQUIRE_LIBRARY": "1",
+                "STUDIO_REQUIRE_LIBRARY": firstRun ? "0" : "1",
+                "STUDIO_FIRST_RUN": firstRun ? "1" : "0",
                 "TECTONIC_CACHE_DIR": support.appendingPathComponent("TeXCache").path
             ]
             service.standardInput = lifetime
@@ -394,6 +397,10 @@ extension Launcher: NSMenuItemValidation {
                 if let type = UTType(filenameExtension: (name as NSString).pathExtension) {
                     panel.allowedContentTypes = [type]
                 }
+                #if DESKTOP_TEST
+                panel.directoryURL = Bundle.main.bundleURL.deletingLastPathComponent()
+                panel.nameFieldStringValue = "Export.pdf"
+                #endif
                 panel.beginSheetModal(for: window) { response in
                     guard response == .OK, let url = panel.url else { return }
                     do { try bytes.write(to: url, options: .atomic) }

@@ -9,6 +9,7 @@ enum DesktopTest {
             print("Desktop checks passed")
         } catch {
             print("Desktop check failed", error)
+            exit(1)
         }
         NSApp.terminate(nil)
     }
@@ -18,6 +19,7 @@ enum DesktopTest {
               window.styleMask.contains([.resizable, .miniaturizable, .titled]) else {
             throw NSError(domain: "Window capabilities", code: 1)
         }
+        window.orderFrontRegardless()
         func checkDragRegion() throws {
             let bounds = content.bounds
             let bar = NSPoint(x: bounds.midX, y: bounds.maxY - 26)
@@ -34,7 +36,7 @@ enum DesktopTest {
         window.setFrame(original, display: true)
 
         func check(_ condition: String) async throws {
-            for _ in 0..<80 {
+            for _ in 0..<300 {
                 if web.url != nil, (try? await web.evaluateJavaScript("Boolean(\(condition))")) as? Bool == true { return }
                 try await Task.sleep(for: .milliseconds(100))
             }
@@ -59,6 +61,20 @@ enum DesktopTest {
             for _ in 0..<40 {
                 if let panel = window.attachedSheet as? NSSavePanel {
                     guard (panel is NSOpenPanel) == (action == "import") else { break }
+                    if action == "pdf" {
+                        let root = Bundle.main.bundleURL.deletingLastPathComponent()
+                        try await Task.sleep(for: .milliseconds(600))
+                        guard panel.directoryURL?.standardizedFileURL.path == root.standardizedFileURL.path else {
+                            throw NSError(domain: "Unexpected export directory", code: 5)
+                        }
+                        // Finish only this test sheet with the same response as the Export button.
+                        window.endSheet(panel, returnCode: .OK)
+                        for _ in 0..<50 {
+                            if FileManager.default.fileExists(atPath: root.appendingPathComponent("Export.pdf").path) { return }
+                            try await Task.sleep(for: .milliseconds(100))
+                        }
+                        throw NSError(domain: "PDF export", code: 6)
+                    }
                     panel.cancel(nil)
                     try await Task.sleep(for: .milliseconds(500))
                     return
@@ -91,15 +107,17 @@ enum DesktopTest {
         try await check("!document.querySelector('.menu')")
         try await command("find")
         try await check("document.activeElement.matches('.lib-search input')")
-        try await web.evaluateJavaScript("document.querySelector('.doc-open').click()")
+        // WebKit suspends animation frames when the automated window is occluded.
+        if (try await web.evaluateJavaScript("document.hidden")) as? Bool == true {
+            try await web.evaluateJavaScript("window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 16); void 0")
+        }
+        try await web.evaluateJavaScript("document.querySelector('.doc-open').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));void 0")
         try await check("document.querySelector('.status')?.textContent === 'Compiled' && document.querySelector('canvas')")
         try await web.evaluateJavaScript("window.beforeZoom = document.querySelector('.zoom').innerText; void 0")
         try await command("zoomIn")
         try await check("document.querySelector('.zoom').innerText !== window.beforeZoom")
         try await command("zoomOut")
         try await check("document.querySelector('.zoom').innerText === window.beforeZoom")
-        try await sheet("pdf")
-        try await sheet("import")
         try await command("find")
         try await check("document.activeElement.matches('.find input')")
         try await web.evaluateJavaScript("document.querySelector('[aria-label=\"Rename résumé\"]').click()")
@@ -107,10 +125,13 @@ enum DesktopTest {
         try await web.evaluateJavaScript("document.activeElement.value='Desktop persistence'; document.activeElement.blur()")
         try await check("document.querySelector('.selector b')?.textContent === 'Desktop persistence'")
         try await command("undo")
-        try await check("document.querySelector('.selector b')?.textContent === 'Sample'")
+        try await check("document.querySelector('.selector b')?.textContent === 'Sky Thistledown'")
         try await command("redo")
         try await check("document.querySelector('.selector b')?.textContent === 'Desktop persistence'")
         try await command("save")
         try await check("document.querySelector('.saved').textContent === 'Saved'")
+        try await check("document.querySelector('.status')?.textContent === 'Compiled'")
+        try await sheet("pdf")
+        try await sheet("import")
     }
 }

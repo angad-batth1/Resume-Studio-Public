@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
-  mkdirSync,
   mkdtempSync,
   readFileSync,
   writeFileSync,
@@ -13,14 +12,12 @@ import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
 import { createServer } from "node:net";
 import { once } from "node:events";
-import { parse } from "../src/parser.ts";
-import { newMetadata } from "../src/model.ts";
 
 const root = mkdtempSync(join(tmpdir(), "Resume Desktop Test "));
 const app = join(root, "Desktop Test.app");
 const executable = join(app, "Contents/MacOS/ResumeStudio");
 const config = join(app, "Contents/Resources/config.json");
-const file = join(root, "data/studio.json");
+const file = join(root, "profile/data/studio.json");
 const build = resolve("tmp/mac-build/modules");
 const server = createServer();
 server.listen(0, "127.0.0.1");
@@ -29,22 +26,6 @@ const { port } = server.address();
 server.close();
 try {
   cpSync("Resume Studio.app", app, { recursive: true });
-  mkdirSync(join(root, "data"));
-  const doc = parse(
-    readFileSync("examples/starter.tex", "utf8"),
-    "Sample",
-  ).doc;
-  writeFileSync(
-    file,
-    JSON.stringify({
-      version: 2,
-      revision: 0,
-      active: doc.id,
-      docs: [doc],
-      metadata: { [doc.id]: newMetadata() },
-      folders: [],
-    }),
-  );
   writeFileSync(
     config,
     JSON.stringify({
@@ -63,6 +44,9 @@ try {
     "-module-cache-path",
     build,
     "-parse-as-library",
+    "-O",
+    "-target",
+    (process.arch === "arm64" ? "arm64" : "x86_64") + "-apple-macos15.0",
     "-D",
     "DESKTOP_TEST",
     "macos/Launcher.swift",
@@ -73,9 +57,10 @@ try {
   execFileSync("codesign", ["--force", "--sign", "-", app]);
   for (const pass of ["edit", "reopen"]) {
     const result = execFileSync(executable, [pass], {
-      env: { ...process.env, PATH: "/usr/bin:/bin" },
+      env: { HOME: root, CFFIXED_USER_HOME: root, TMPDIR: root, PATH: "/usr/bin:/bin" },
       encoding: "utf8",
-      timeout: 40000,
+      stdio: ["ignore", "pipe", "inherit"],
+      timeout: 120000,
       killSignal: "SIGKILL",
     });
     assert.match(result, /Desktop checks passed/);
@@ -83,6 +68,8 @@ try {
       JSON.parse(readFileSync(file)).docs[0].title,
       "Desktop persistence",
     );
+    assert.equal(JSON.parse(readFileSync(file)).docs.length, 1);
+    assert.equal(readFileSync(join(root, "Export.pdf")).subarray(0, 5).toString(), "%PDF-");
     await assert.rejects(
       fetch("http://127.0.0.1:" + port + "/api/health", {
         signal: AbortSignal.timeout(1500),

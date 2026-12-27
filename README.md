@@ -16,9 +16,9 @@ Editing a résumé for a particular job often means maintaining several copies o
 
 ## Which version should I use?
 
-The **3.0 build 4** app targets **Apple Silicon and macOS 15.0 or later**. Testing took place on macOS 27.0.1. macOS 15 itself was not tested. There is no Intel, Windows or Linux release.
+The **3.0 build 6** disk image is a local evaluation build for Apple Silicon Macs targeting macOS 15 or later. It includes the compiler and needs no separate runtime installation. It is ad-hoc signed and has no notarization. Public distribution is on hold. See the [DMG audit and build instructions](docs/release/DMG-AUDIT.md) and [draft release notes](docs/release/GITHUB-RELEASE.md).
 
-This repository contains the development build. The separately tested release candidate uses a different packaging recipe and stricter import checks. See the [release manifest](RELEASE-MANIFEST.md) for checksums, test scope and outstanding release work. No public download is assumed.
+The [build 4 manifest](RELEASE-MANIFEST.md) describes historical ZIPs with a different launcher, packaging recipe and import checks. Its hashes and testing results apply only to those ZIPs.
 
 ### Run from source
 
@@ -33,7 +33,7 @@ npm start
 
 The first two steps may use the internet. Open [the local editor](http://127.0.0.1:4187) and double-click **Master Résumé** to try the fictional portfolio. Stop the server with Control-C. After setup, `npm run dev` rebuilds and starts the same server.
 
-### Install the external-compiler candidate
+### Historical build 4 external-compiler ZIP
 
 If you have the verified 3.0 External-Compiler ZIP, compare its SHA-256 with the [manifest](RELEASE-MANIFEST.md) before extracting it. Keep the accompanying notices and source materials.
 

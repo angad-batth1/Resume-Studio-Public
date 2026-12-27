@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleIdentifier</key><string>local.resumestudio.public.launcher</string>
-  <key>CFBundleName</key><string>Resume Studio Public</string>
-  <key>CFBundleDisplayName</key><string>Resume Studio Public</string>
+  <key>CFBundleName</key><string>Resume Studio</string>
+  <key>CFBundleDisplayName</key><string>Resume Studio</string>
   <key>CFBundleExecutable</key><string>ResumeStudio</string>
   <key>CFBundleIconFile</key><string>ResumeStudio.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundleShortVersionString</key><string>3.0</string>
-  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleVersion</key><string>6</string>
   <key>LSMinimumSystemVersion</key><string>15.0</string>
   <key>LSMultipleInstancesProhibited</key><true/>
   <key>NSAppTransportSecurity</key>

@@ -1,0 +1,41 @@
+Resume Studio 3.0 (6) · Local candidate
+Distribution review pending. No Developer ID signature or notarization.
+The review status does not limit rights granted by upstream licenses.
+
+LICENSE covers original Resume Studio work under MIT. For the adapted
+template see Template.txt and sb2nov-MIT.txt. JavaScript.csv and adjacent
+licenses cover bundled and minified software. PDF.js and its local worker
+contain code copyright 2024 Mozilla Foundation under Apache 2.0.
+
+Node 22.17.0 and Tectonic 0.17.0 run as separate arm64 processes. Node.txt,
+Node-additional.txt and Node-versions.json cover the Node distribution. Resume Studio changed
+embedded build path prefixes in Node and locally signed the binaries.
+
+The Tectonic MIT license has limited scope. This build treats the combined
+compiler as GPLv3 under the later-version grants for xdvipdfmx and PDF I/O.
+See GPL-2.0.txt, GPL-3.0.txt and Compiler-notices.txt. The program comes
+without warranty. FreeType and Graphite2 use their GPLv3 options here.
+Portions of this software are copyright © The FreeType Project
+(www.freetype.org). All rights reserved. Resume Studio omitted Graphite2's
+shared-library SONAME test for static builds on 2026-12-27. This compiler
+uses external HarfBuzz, disabled default features and remapped build paths.
+
+The compiler includes SIL's TECkit and code in dpx-dpxcrypt.c under the
+LGPL 2.1 or later. The LGPL text and notices are in Compiler-notices.txt.
+Modification for personal use and reverse engineering to debug modifications
+are permitted. Rust.csv and Link-objects.txt identify build inputs and
+objects. Rust-COPYRIGHT.html also covers unshipped Rust components.
+option-ext 0.2.0 source is available under MPL 2.0 as
+upstream/option-ext-0.2.0.crate in the accompanying sources.
+
+Obtain Resume-Studio-Sources.zip beside Resume-Studio.dmg at the same
+location, without additional charge. See Sources.sha256 for its exact
+digest. It contains the compiler sources, build scripts, relinking
+instructions, license notices and TeX works. Keep both files together.
+
+TeX-packages.csv, TeX-files.csv and TeX-inventory.json identify TeX Live
+2022 files. English configuration and a space-only metric are generated.
+The map joins five unmodified AMS and Latin Modern map fragments. The
+Adobe glyph list also appears under a second filename. See the original
+headers, TeX-file-notices.txt, LPPL, GUST, OFL, Unicode and Apache terms.
+The url.sty permission and hyperref manifest require review before release.

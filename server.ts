@@ -77,7 +77,7 @@ function load(): Library {
   }
   if (process.env.STUDIO_REQUIRE_LIBRARY === "1")
     throw Error("The installed library is missing.");
-  const docs = [
+  const docs = process.env.STUDIO_FIRST_RUN === "1" ? [starter()] : [
     ["portfolio", "Master Résumé"],
     ["projects", "Projects Draft"],
   ]

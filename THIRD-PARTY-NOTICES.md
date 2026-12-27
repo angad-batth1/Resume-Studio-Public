@@ -1,5 +1,7 @@
 # Third-party notices
 
+For the self-contained build 6 DMG see the [current component review and distribution hold](docs/release/DMG-AUDIT.md). The ZIP discussion below applies to build 4.
+
 The [project MIT license](LICENSE) applies only to original Resume Studio contributions. Existing notices, license terms and source requirements follow the components below. Preserve these files with the material they cover. Users retain their own document rights.
 
 ## Template
@@ -7,7 +9,7 @@ The [project MIT license](LICENSE) applies only to original Resume Studio contri
 - [Jake Gutierrez, 2020](docs/notices/Template.txt) · [Jake’s Resume](https://github.com/jakegut/resume), MIT.
 - [Sourabh Bajaj](docs/notices/sb2nov-MIT.txt) · [upstream résumé](https://github.com/sb2nov/resume), MIT. The retained notice is the one published upstream when these documents were prepared.
 
-Keep both copyright and permission notices with copies and substantial portions. The attribution comments in [template.txt](template.txt) identify the lineage. The full notices accompany this source tree. The editor generates escaped fields, applies layout settings, guards engine-specific Unicode commands and adjusts bullet spacing. The tested release recipe also removed the unused MarVoSym import. This checkout still includes it.
+Keep both copyright and permission notices with copies and substantial portions. The attribution comments in [template.txt](template.txt) identify the lineage. The full notices accompany this source tree. The editor generates escaped fields, applies layout settings, guards engine-specific Unicode commands and adjusts bullet spacing. The unused MarVoSym import has been removed from the template.
 
 ## JavaScript and runtime
 
@@ -32,7 +34,7 @@ The [per-file inventory](docs/release/TeX-inventory.json) lists the source packa
 - **Latin Modern.** Keep the [GUST Font License](docs/notices/GUST-FONT-LICENSE.TXT), [font manifest](docs/notices/MANIFEST-Latin-Modern.TXT) and complete work. GUST requests renaming derived fonts. The tested build uses original outlines.
 - **AMSFonts and Computer Modern.** Preserve the [SIL OFL 1.1 and reserved names](docs/notices/OFL.txt) for AMS outlines and mappings. Do not sell the font software by itself. Keep modified fonts under the OFL and respect reserved names. AMS style files retain individual verbatim-copy notices. Keep the original Knuth metrics unchanged under their original names. Font embedding in a résumé does not impose the OFL on the résumé.
 - **Data and mappings.** Keep the [Unicode terms](docs/notices/Unicode.txt) and Adobe glyph list attribution and Apache license. Keep hyphen.tex verbatim. Preserve public-domain, CC0 and X11 notices on configuration and mapping files. The release combines existing font map entries and generates English configuration, empty CJK maps and a space-only metric for hyperref. It contains no Zapf Dingbats outlines.
-- **Different builds.** The release kit uses a fixed selection from [TeX Live 2022 final](https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2022/tlnet-final/). This checkout's [packager](macos/runtime.mjs) takes indexed files from the local Tectonic cache. Audit each actual file, including MarVoSym, extra fonts and language patterns. The release inventory cannot clear a different cache for distribution.
+- **Different builds.** The release kit uses a fixed selection from [TeX Live 2022 final](https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2022/tlnet-final/). This checkout's [packager](macos/runtime.mjs) takes indexed files from the local Tectonic cache. Audit each actual file, including extra fonts and language patterns. The release inventory cannot clear a different cache for distribution.
 
 ## Compiler and native libraries
 

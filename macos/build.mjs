@@ -16,7 +16,8 @@ import { build } from "esbuild";
 if (process.platform !== "darwin") throw Error("Build this launcher on macOS.");
 const run = (command, ...args) =>
   execFileSync(command, args, { stdio: "inherit" });
-const tectonic = execFileSync("/usr/bin/which", ["tectonic"], {
+const standalone = process.argv.includes("--standalone");
+const tectonic = standalone ? null : execFileSync("/usr/bin/which", ["tectonic"], {
   encoding: "utf8",
 }).trim();
 const output = resolve("Resume Studio.app");
@@ -57,7 +58,8 @@ try {
     "examples/starter.tex",
     join(resources, "examples/starter.tex"),
   );
-  bundleRuntime(contents, tectonic);
+  if (standalone) run("python3", "macos/standalone.py", contents);
+  else bundleRuntime(contents, tectonic);
   run(
     process.execPath,
     "--import",
@@ -88,7 +90,7 @@ try {
   );
   compile("macos/Launcher.swift", join(contents, "MacOS/ResumeStudio"));
   run("plutil", "-lint", join(contents, "Info.plist"));
-  run("codesign", "--force", "--sign", "-", app);
+  run("codesign", "--force", "--sign", "-", ...(standalone ? ["--options", "runtime"] : []), app);
   run("codesign", "--verify", "--deep", "--strict", app);
 
   if (existsSync(output)) {

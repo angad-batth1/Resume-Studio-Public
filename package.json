@@ -11,6 +11,8 @@
     "test:library": "node --import tsx tests/library.ts",
     "test:mac": "node --import tsx --test macos/test.mjs && npm run test:browser -- --mac && npm run test:library -- --mac",
     "setup:tex": "node --import tsx setup.ts",
+    "test:dmg": "python3 -B macos/verify-dmg.py",
+    "package:dmg": "python3 -B macos/package.py",
     "package:mac": "npm run build && node macos/build.mjs",
     "test:desktop": "node --import tsx macos/desktop.mjs",
     "install:mac": "node --import tsx macos/install.mjs"

@@ -137,6 +137,11 @@ async function runCompiler(tex: string, signal?: AbortSignal) {
   const cwd = await mkdtemp(join(tmpdir(), "studio-"));
   try {
     await writeFile(join(cwd, "resume.tex"), tex);
+    if (process.env.STUDIO_ENGINE_HASH) {
+      const binary = await readFile(process.env.STUDIO_TECTONIC!);
+      if (createHash("sha256").update(binary).digest("hex") !== process.env.STUDIO_ENGINE_HASH)
+        throw Error("PDF tools changed. Reopen Resume Studio to repair them.");
+    }
     const result = await promisify(execFile)(
       process.env.STUDIO_TECTONIC || "tectonic",
       [

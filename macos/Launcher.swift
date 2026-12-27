@@ -61,6 +61,77 @@ final class Launcher: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
             return
         }
         makeMenu()
+        #if BETA
+        Task { await prepareRuntime() }
+        #else
+        startEditor()
+        #endif
+    }
+
+    #if BETA
+    private var setupProcess: Process?
+    private var runtime: URL {
+        support.deletingLastPathComponent().appendingPathComponent("Resume Studio Public Runtime/7")
+    }
+
+    private func runSetup(install: Bool, progress: NSProgressIndicator? = nil) async throws -> Bool {
+        let process = Process()
+        setupProcess = process
+        defer { setupProcess = nil }
+        let output = Pipe()
+        process.executableURL = Bundle.main.executableURL!.deletingLastPathComponent().appendingPathComponent("node")
+        process.arguments = [Bundle.main.resourceURL!.appendingPathComponent("setup.mjs").path,
+                             install ? "install" : "check", runtime.path]
+        process.environment = ["PATH": "/usr/bin:/bin", "HOME": NSHomeDirectory(), "TMPDIR": NSTemporaryDirectory()]
+        process.standardOutput = output
+        process.standardError = FileHandle.nullDevice
+        try process.run()
+        for try await line in output.fileHandleForReading.bytes.lines {
+            if let count = Double(line) { progress?.doubleValue = count }
+        }
+        process.waitUntilExit()
+        return process.terminationStatus == 0
+    }
+
+    private func prepareRuntime() async {
+        do {
+            if try await runSetup(install: false) { return startEditor() }
+            NSApp.activate(ignoringOtherApps: true)
+            var retry = false
+            while true {
+                let prompt = NSAlert()
+                prompt.alertStyle = .informational
+                prompt.messageText = retry ? "Setup couldn’t finish" : "Set up PDF preview and export"
+                prompt.informativeText = (retry ? "Check your connection and free space. Verified downloads will be reused.\n\n" : "") +
+                    "Download Tectonic 0.17.0 from GitHub and TeX Live 2022 packages and fonts from the University of Utah archive (39 MB). Your résumés stay on this Mac. Once setup finishes, you can work offline."
+                prompt.addButton(withTitle: retry ? "Retry" : "Download and Continue")
+                prompt.addButton(withTitle: "Quit")
+                guard prompt.runModal() == .alertFirstButtonReturn else { return NSApp.terminate(nil) }
+                let status = NSAlert()
+                status.alertStyle = .informational
+                status.messageText = "Preparing your PDF tools"
+                status.informativeText = "Downloading and verifying 48 packages…"
+                let bar = NSProgressIndicator(frame: NSRect(x: 0, y: 0, width: 300, height: 16))
+                bar.isIndeterminate = false
+                bar.maxValue = 48
+                status.accessoryView = bar
+                status.addButton(withTitle: "Quit").isEnabled = false
+                status.buttons.first?.isHidden = true
+                status.layout()
+                status.window.center()
+                status.window.makeKeyAndOrderFront(nil)
+                defer { status.window.orderOut(nil) }
+                if try await runSetup(install: true, progress: bar) {
+                    status.window.orderOut(nil)
+                    return startEditor()
+                }
+                retry = true
+            }
+        } catch { fail(error.localizedDescription) }
+    }
+    #endif
+
+    private func startEditor() {
         do {
             let resources = Bundle.main.resourceURL!
             let config = try JSONDecoder().decode(Configuration.self,
@@ -86,6 +157,10 @@ final class Launcher: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
                 "STUDIO_FIRST_RUN": firstRun ? "1" : "0",
                 "TECTONIC_CACHE_DIR": support.appendingPathComponent("TeXCache").path
             ]
+            #if BETA
+            service.environment?["STUDIO_TECTONIC"] = runtime.appendingPathComponent("current/tectonic").path
+            service.environment?["STUDIO_TEX_BUNDLE"] = runtime.appendingPathComponent("current/TeX").path
+            #endif
             service.standardInput = lifetime
             service.standardOutput = output
             service.standardError = FileHandle.nullDevice
@@ -236,6 +311,9 @@ final class Launcher: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        #if BETA
+        if let process = setupProcess, process.isRunning { process.terminate() }
+        #endif
         guard service.isRunning else { return .terminateNow }
         if !flushing && !quitting {
             if ready && !failed {

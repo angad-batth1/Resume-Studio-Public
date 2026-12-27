@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { blank, S, E, F } from "./src/model.ts";
 import { generate } from "./src/latex.ts";
 
-const [contents, cache] = process.argv.slice(2);
+const beta = process.argv.includes("--beta");
+const [contents, cache] = process.argv.slice(2).filter(arg => arg !== "--beta");
 const cwd = mkdtempSync(join(tmpdir(), "studio-setup-"));
 try {
   const doc = blank("Setup");
@@ -41,11 +42,11 @@ try {
     doc.layout.font = font;
     writeFileSync(join(cwd, "setup.tex"), generate(doc));
     execFileSync(
-      contents ? join(contents, "MacOS/tectonic") : "tectonic",
+      contents ? join(contents, beta ? "tectonic" : "MacOS/tectonic") : "tectonic",
       [
         "--untrusted",
         ...(contents
-          ? ["--only-cached", "--bundle", join(contents, "Resources/TeX")]
+          ? ["--only-cached", "--bundle", join(contents, beta ? "TeX" : "Resources/TeX")]
           : []),
         "setup.tex",
       ],

@@ -36,6 +36,25 @@ def verify(work):
     resources = contents / 'Resources'
     support = home / 'Library/Application Support/Resume Studio Public'
     data = support / 'data'
+    runtime = support.parent / 'Resume Studio Public Runtime/7'
+    cache = runtime / 'downloads'
+    cache.mkdir(parents=True)
+    plan = json.loads((resources/'runtime.json').read_bytes())
+    for url, digest in plan['archives'].values():
+        shutil.copyfile(Path('tmp/public-inputs') / Path(url).name, cache / Path(url).name)
+    def setup(action):
+        proc = launch([contents/'MacOS/node', resources/'setup.mjs', action, runtime], home)
+        proc.communicate(timeout=90)
+        return proc.returncode
+    require(setup('check') != 0 and setup('install') == 0 and setup('check') == 0, 'Setup')
+    engine = runtime/'current/tectonic'
+    tex = runtime/'current/TeX'
+    original_bytes = engine.read_bytes()
+    engine.write_bytes(b'corrupt')
+    require(setup('check') != 0, 'Accepted altered compiler')
+    engine.write_bytes(original_bytes)
+    require(setup('check') == 0, 'Restore')
+    print('Cached setup and integrity checks passed', flush=True)
     with socket.socket() as check:
         check.bind(('127.0.0.1', 4187))
     gui = launch([contents / 'MacOS/ResumeStudio'], home)
@@ -74,7 +93,7 @@ def verify(work):
     for edit in [True, False]:
         server = launch([contents / 'MacOS/node', resources / 'backend/service.mjs'], home,
                         cwd=resources, PORT=str(port), STUDIO_DATA=str(data), STUDIO_DIST=str(resources / 'dist'),
-                        STUDIO_REQUIRE_LIBRARY='1', TECTONIC_CACHE_DIR=str(home / 'second-cold-cache'))
+                        STUDIO_REQUIRE_LIBRARY='1', STUDIO_TECTONIC=str(engine), STUDIO_TEX_BUNDLE=str(tex), TECTONIC_CACHE_DIR=str(home / 'second-cold-cache'))
         try:
             with selectors.DefaultSelector() as selector:
                 selector.register(server.stdout, selectors.EVENT_READ)

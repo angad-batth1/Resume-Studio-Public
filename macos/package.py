@@ -87,12 +87,7 @@ def build(work, output):
     run('npm', 'run', 'build', env=env)
     Path('tmp').mkdir()
     (source / 'tmp/public-inputs').symlink_to(root / 'tmp/public-inputs')
-    run(sys.executable, 'macos/inputs.py', '--review-sources', *offline, env=env)
-    run(sys.executable, 'macos/native-sources.py', *offline, env=env)
-    from toolchain import setup
-    setup(env)
-    Path('upstream').symlink_to(source / 'tmp/public-inputs')
-    run(sys.executable, 'macos/rebuild.py', env=env)
+    run(sys.executable, 'macos/inputs.py', '--beta', *offline, env=env)
     from companion import collect
     companion = output / 'Resume-Studio-Sources.zip'
     collect(companion)
@@ -102,11 +97,10 @@ def build(work, output):
     notices = app / 'Contents/Resources/Licenses'
     evidence = output / 'Audit'
     evidence.mkdir()
-    for name in ['TeX-packages.csv','TeX-files.csv','Rust.csv','JavaScript.csv','Link-objects.txt',
-                 'Node-versions.json','Node-additional.txt','Compiler-notices.txt','Distribution.txt','Sources.sha256']:
+    for name in ['JavaScript.csv', 'Node-versions.json','Node-additional.txt','Distribution.txt','Sources.sha256']:
         shutil.copyfile(notices / name, evidence / name)
     with (evidence / 'Mach-O.txt').open('w') as f:
-        for name in ('ResumeStudio','node','tectonic'):
+        for name in ('ResumeStudio','node'):
             binary = app / 'Contents/MacOS' / name
             f.write(name+' arm64 SHA256 '+manifest['MacOS/'+name]+'\n')
             f.flush()
@@ -133,7 +127,7 @@ if __name__ == '__main__':
         staging.mkdir()
         try:
             build(Path(tmp), staging)
-            final = root / 'release' / '3.0-build-6'
+            final = root / 'release' / '3.0-build-7'
             if final.exists():
                 final = final.with_name(final.name + '-' + Path(tmp).name)
             staging.rename(final)

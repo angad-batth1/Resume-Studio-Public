@@ -6,7 +6,8 @@ import struct
 import subprocess
 import sys
 import tarfile
-from inputs import cache, inventory, node
+from inputs import cache, inventory, node, compiler, compilerHash, compilerURL, texlive
+import base64
 
 
 def read(archive, member):
@@ -14,7 +15,7 @@ def read(archive, member):
         return t.extractfile(member).read()
 
 
-def tex_files():
+def tex_files(maps_from):
     # English only. Hyperref requests a space metric, never a Dingbats outline.
     # TFM header, design size 10 pt, one character at slot 32, two widths.
     space = struct.pack('>12H9I', 15, 2, 32, 32, 2, 1, 1, 1, 0, 0, 0, 1,
@@ -36,6 +37,7 @@ def tex_files():
                 for member in t:
                     name = Path(member.name).name
                     if name in ('cm.map', 'cmextra.map', 'latxfont.map', 'lm-rm.map', 'symbols.map') and '/dvips/' in member.name:
+                        maps_from[name] = [pkg, member.name]
                         maps[name] = t.extractfile(member).read()
     if len(maps) != 5:
         raise ValueError('Incomplete font map')
@@ -48,12 +50,10 @@ def tex_files():
 
 def bundle(contents):
     resources = contents / 'Resources'
-    tex = resources / 'TeX'
-    tex.mkdir()
     notices = resources / 'Licenses'
     notices.mkdir()
-    for path in [Path('LICENSE'), Path('macos/licenses/FTL.TXT'), *Path('docs/notices').glob('*.txt'),
-                 *Path('docs/notices').glob('*.TXT')]:
+    from audit import notice_files
+    for path in [Path('LICENSE'), *(Path('docs/notices') / n for n in notice_files)]:
         (notices / path.name).write_bytes(path.read_bytes())
     for path in Path('tmp/reports').iterdir():
         (notices / path.name).write_bytes(path.read_bytes())
@@ -66,7 +66,7 @@ def bundle(contents):
         text = Path('node_modules', pkg, 'LICENSE.txt' if pkg == 'tslib' else 'LICENSE').read_bytes()
         if text != (notices / (pkg.replace('/', '-') + '.txt')).read_bytes():
             raise ValueError('License mismatch for ' + pkg)
-    binaries = {'tectonic': Path('build/tectonic').read_bytes(), 'node': read(node + '.tar.gz', node + '/bin/node')}
+    binaries = {'node': read(node + '.tar.gz', node + '/bin/node')}
     for name, data in binaries.items():
         path = contents / 'MacOS' / name
         # Preserve Mach-O offsets and remove upstream CI account paths.
@@ -74,19 +74,29 @@ def bundle(contents):
         path.chmod(0o755)
         subprocess.run(['codesign', '-f', '-s', '-', '--options', 'runtime',
                         *(['--entitlements', 'macos/node.plist'] if name == 'node' else []), path], check=True)
-    (notices / 'Rust-COPYRIGHT.html').write_bytes(Path('tools/local/share/doc/rust/COPYRIGHT.html').read_bytes())
     versions = json.loads(subprocess.check_output([contents / 'MacOS/node', '-p','JSON.stringify(process.versions)'],
                                                  env={'PATH':'/usr/bin:/bin'}))
     if versions['node'] != '22.17.0':
         raise ValueError('Wrong Node release')
     (notices / 'Node-versions.json').write_text(json.dumps(versions, indent=2)+'\n')
+    maps = {}
+    files = tex_files(maps)
+    generated = {}
     digest = hashlib.sha256()
-    for name, data in sorted(tex_files().items()):
+    for name, data in sorted(files.items()):
         digest.update(name.encode() + b'\0' + data)
-        (tex / name).write_bytes(data)
-        inventory['assets'][name][2] = hashlib.sha256(data).hexdigest()
-    (tex / 'SHA256SUM').write_text(digest.hexdigest() + '\n')
-    (notices / 'TeX-inventory.json').write_text(json.dumps(inventory, indent=2) + '\n')
+        asset = inventory['assets'][name]
+        asset[2] = hashlib.sha256(data).hexdigest()
+        if asset[0] not in inventory['packages'] and name != 'pdftex.map':
+            generated[name] = base64.b64encode(data).decode()
+    archives = {'engine': [compilerURL+compiler, compilerHash]}
+    for pkg, info in inventory['packages'].items():
+        name = pkg+'.tar.xz'
+        archives[pkg] = [texlive+name, info['files'][name]]
+    manifest = dict(archives=archives, maps=maps, generated=generated, assets=inventory['assets'],
+                    engine=hashlib.sha256(read(compiler,'tectonic')).hexdigest(), bundle=digest.hexdigest())
+    (resources / 'runtime.json').write_text(json.dumps(manifest, sort_keys=True))
+    (resources / 'setup.mjs').write_bytes(Path('macos/setup.mjs').read_bytes())
     (notices / 'Distribution.txt').write_bytes(Path('docs/release/Distribution.txt').read_bytes())
 
 

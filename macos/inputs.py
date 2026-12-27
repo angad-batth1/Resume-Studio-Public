@@ -22,6 +22,11 @@ wheels = [
 ]
 
 
+compiler = 'tectonic-0.17.0-aarch64-apple-darwin.tar.gz'
+compilerURL = 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/'
+compilerHash = 'a3f1cac7c5678f01661a92212f58480ae3b0634115d880dbc59e2953ded45667'
+
+
 def obtain(item):
     base, name, digest = item
     path = cache / name
@@ -60,6 +65,10 @@ if __name__ == '__main__':
     ]
     tasks += [(texlive, name, digest) for package in inventory['packages'].values()
               for name, digest in package['files'].items()]
+    if '--beta' in sys.argv:
+        tasks = wheels + [t for t in tasks if t[1].startswith('node-v') or
+                          t[1] in {p+'.tar.xz' for p in inventory['packages']}]
+        tasks.append((compilerURL, compiler, compilerHash))
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         list(pool.map(obtain, tasks))
     print('Verified', len(tasks), 'upstream archives')

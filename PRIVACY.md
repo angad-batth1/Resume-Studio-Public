@@ -8,6 +8,8 @@ A JSON library backup may contain other versions, archived documents and trash. 
 
 ## Connections
 
+Build 7 asks before fetching Tectonic and TeX Live from GitHub release infrastructure and ftp.math.utah.edu. Those hosts see ordinary request metadata including your IP and the requested packages. Only fixed public URLs are requested. Setup runs before opening the editor and sends no document data. Verified files stay in Application Support under Resume Studio Public Runtime/7. Setup can repeat after damage or removal. No scheduled update check runs.
+
 The editor uses a local HTTP service on IPv4 loopback. It sends requests to relative API paths, loads its PDF worker locally and compiles generated LaTeX using Tectonic in cached-only and untrusted modes. The reviewed application source contains no analytics endpoint, automatic cloud backup or résumé upload feature.
 
 The development service checks host and origin but has no session login. Other local processes can access it. Keep it off shared systems and do not forward its port. The native launcher issues a temporary session credential to its web view. The tested 3.0 release kit uses a nonpersistent WebKit session. This development checkout uses the default WebKit store. The launcher restricts navigation to the local application.

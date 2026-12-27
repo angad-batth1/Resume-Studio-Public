@@ -31,6 +31,11 @@ def scan(path):
     return hashlib.sha256(data).hexdigest()
 
 
+notice_files = ['Template.txt','sb2nov-MIT.txt','react.txt','react-dom.txt','scheduler.txt',
+                'zod.txt','lucide-react.txt','pdfjs-dist.txt','tslib.txt',
+                *['@dnd-kit-'+n+'.txt' for n in ('core','sortable','utilities','accessibility')]]
+
+
 def audit(app):
     sp.run(['codesign', '--verify', '--deep', '--strict', app], check=True)
     c = app / 'Contents'
@@ -39,7 +44,7 @@ def audit(app):
             plist['CFBundleIdentifier'] == 'local.resumestudio.public.launcher', 'Unexpected app metadata')
     resources = c / 'Resources'
     expected = {'Info.plist', '_CodeSignature/CodeResources'}
-    for name in ('ResumeStudio', 'node', 'tectonic'):
+    for name in ('ResumeStudio', 'node'):
         path = c / 'MacOS' / name
         expected.add('MacOS/' + name)
         require(sp.check_output(['lipo', '-archs', path]).strip() == b'arm64', 'Wrong CPU')
@@ -48,19 +53,14 @@ def audit(app):
         for line in sp.check_output(['otool', '-L', path]).splitlines()[1:]:
             require(line.strip().startswith((b'/usr/lib/', b'/System/Library/')), 'External dependency')
     names = {'backend/service.mjs', 'dist/index.html', 'ResumeStudio.icns', 'template.txt',
-             'examples/starter.tex', 'config.json', 'TeX/SHA256SUM'}
+             'examples/starter.tex', 'config.json', 'runtime.json', 'setup.mjs'}
     require(json.loads((resources / 'config.json').read_bytes()) == {'port':4187}, 'Config')
     for pattern in ('index-*.css', 'index-*.js', 'pdf.worker.min-*.mjs'):
         asset, = (resources / 'dist/assets').glob(pattern)
         names.add('dist/assets/' + asset.name)
-    names.update('Licenses/' + f.name for f in Path('docs/notices').iterdir() if f.is_file())
-    names.update('Licenses/' + n for n in ('LICENSE', 'FTL.TXT', 'Node.txt', 'TeX-inventory.json',
-                                          'Compiler-notices.txt', 'Distribution.txt', 'TeX-packages.csv',
-                                          'TeX-files.csv', 'Link-objects.txt', 'Rust.csv','JavaScript.csv',
-                                          'Node-versions.json','Node-additional.txt', 'Rust-COPYRIGHT.html','Sources.sha256'))
-    tex = json.loads((resources / 'Licenses/TeX-inventory.json').read_bytes())['assets']
-    require(tex.keys() == json.loads(Path('docs/release/TeX-inventory.json').read_bytes())['assets'].keys(), 'TeX assets')
-    names.update('TeX/' + n for n in tex)
+    names.update('Licenses/' + n for n in notice_files + ['LICENSE','Node.txt','Distribution.txt',
+                 'JavaScript.csv','Node-versions.json','Node-additional.txt','Sources.sha256'])
+    require((resources/'setup.mjs').read_bytes() == Path('macos/setup.mjs').read_bytes(), 'Setup script')
     expected.update('Resources/' + n for n in names)
     manifest = {}
     require(not sp.check_output(['xattr', '-r', app]).strip(), 'Unexpected app metadata')
@@ -73,12 +73,6 @@ def audit(app):
         require(key in expected and path.is_file() and path.stat().st_nlink == 1, 'Unexpected file ' + key)
         manifest[key] = scan(path)
     require(manifest.keys() == expected, 'Incomplete bundle')
-    for name, (_, _, digest) in tex.items():
-        require(manifest['Resources/TeX/' + name] == digest, 'TeX checksum')
-    import csv
-    with (resources / 'Licenses/TeX-files.csv').open() as f:
-        require({r['file']:r['SHA256'] for r in csv.DictReader(f)} == {k:v[2] for k,v in tex.items()},
-                'TeX attribution mismatch')
     for name in ('examples/starter.tex', 'template.txt'):
         require((resources / name).read_bytes() == Path(name).read_bytes(), 'Unexpected template')
     print('Audited', len(manifest), 'files in', app.name, flush=True)

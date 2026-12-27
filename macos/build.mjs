@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import {
-  copyFileSync,
+  copyFileSync, readFileSync,
   cpSync,
   existsSync,
   mkdirSync,
@@ -38,6 +38,7 @@ function compile(source, destination) {
     "-target",
     target,
     "-O",
+    ...(standalone ? ["-D","BETA"] : []),
     ...(source.endsWith("Launcher.swift") ? ["-parse-as-library"] : []),
     source,
     "-o",
@@ -60,12 +61,24 @@ try {
   );
   if (standalone) run("python3", "macos/standalone.py", contents);
   else bundleRuntime(contents, tectonic);
+  const fixture = join(staging, "fixture");
+  if (standalone) {
+    const cache = join(fixture, "downloads");
+    mkdirSync(cache, {recursive:true});
+    const plan = JSON.parse(readFileSync(join(resources,"runtime.json")));
+    for (const [url] of Object.values(plan.archives)) {
+      const name = url.split("/").pop();
+      copyFileSync(join("tmp/public-inputs",name), join(cache,name));
+    }
+    run(process.execPath, join(resources,"setup.mjs"), "install", fixture);
+  }
   run(
     process.execPath,
     "--import",
     "tsx",
     "setup.ts",
-    contents,
+    standalone ? join(fixture,"current") : contents,
+    ...(standalone ? ["--beta"] : []),
     join(staging, "cold-cache"),
   );
 

@@ -16,7 +16,7 @@ Editing a résumé for a particular job often means maintaining several copies o
 
 ## Which version should I use?
 
-The **3.0 build 6** disk image is a local evaluation build for Apple Silicon Macs targeting macOS 15 or later. It includes the compiler and needs no separate runtime installation. It is ad-hoc signed and has no notarization. Public distribution is on hold. See the [DMG audit and build instructions](docs/release/DMG-AUDIT.md) and [draft release notes](docs/release/GITHUB-RELEASE.md).
+The **3.0 build 7 beta** targets Apple Silicon Macs running macOS 15 or later. It is ad hoc signed and unnotarized. With consent, setup downloads about 39 MB once. Public distribution is pending approval and independent testing. See the [release audit](docs/release/DMG-AUDIT.md) and [installation instructions](docs/release/GITHUB-RELEASE.md).
 
 The [build 4 manifest](RELEASE-MANIFEST.md) describes historical ZIPs with a different launcher, packaging recipe and import checks. Its hashes and testing results apply only to those ZIPs.
 

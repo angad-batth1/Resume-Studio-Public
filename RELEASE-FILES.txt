@@ -21,7 +21,6 @@ docs/notices/GUST-FONT-LICENSE.TXT
 docs/notices/LPPL.txt
 docs/notices/MANIFEST-Latin-Modern.TXT
 docs/notices/OFL.txt
-docs/notices/TeX-file-notices.txt
 docs/notices/Tectonic.txt
 docs/notices/Template.txt
 docs/notices/Unicode.txt
@@ -77,6 +76,7 @@ macos/node.plist
 macos/package.py
 macos/rebuild.py
 macos/runtime.mjs
+macos/setup.mjs
 macos/service.ts
 macos/standalone.py
 macos/test.mjs

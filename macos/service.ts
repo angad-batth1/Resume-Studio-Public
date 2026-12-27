@@ -1,15 +1,21 @@
 import { createStudioServer, port } from "../server.ts";
 
+import { existsSync, readFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 // Resolve from the packaged service, independently of PATH and the working directory.
-process.env.STUDIO_TECTONIC = fileURLToPath(
+process.env.STUDIO_TECTONIC ??= fileURLToPath(
   new URL("../../MacOS/tectonic", import.meta.url),
 );
-process.env.STUDIO_TEX_BUNDLE = fileURLToPath(
+process.env.STUDIO_TEX_BUNDLE ??= fileURLToPath(
   new URL("../TeX", import.meta.url),
 );
+
+const manifest = new URL("../runtime.json", import.meta.url);
+if (existsSync(manifest)) {
+  process.env.STUDIO_ENGINE_HASH = JSON.parse(readFileSync(manifest, "utf8")).engine;
+}
 
 const session = randomBytes(32).toString("hex");
 const server = createStudioServer(session);

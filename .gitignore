@@ -90,6 +90,7 @@
 !/macos/package.py
 !/macos/rebuild.py
 !/macos/runtime.mjs
+!/macos/setup.mjs
 !/macos/service.ts
 !/macos/standalone.py
 !/macos/test.mjs

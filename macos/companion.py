@@ -161,7 +161,6 @@ def javascript():
 
 def collect(output):
     reports.mkdir()
-    texts = copyrights()
     javascript()
     # Node's consolidated notice omits at least nbytes in this release.
     extra = []
@@ -172,22 +171,13 @@ def collect(output):
     require(b'node-v22.17.0/deps/nbytes/LICENSE' in extra, 'Missing nbytes notice')
     (reports / 'Node-additional.txt').write_bytes(b'\n\n'.join(extra))
     with ZipFile(output,'x') as z:
-        crates(z,texts)
-        (reports / 'Compiler-notices.txt').write_bytes(b'\n\n'.join(texts))
-        trace(reports)
-        files = [n for pkg in inventory['packages'].values() for n in pkg['files']]
-        files += [n+'-source.tar.gz' for n in [*native,'tectonic']]
-        files += ['rust-src-1.94.0.tar.xz','node-v22.17.0.tar.xz','latexchanges.tex']
-        for name in files:
-            z.write(cache / name,'upstream/'+name)
+        z.write(cache / 'node-v22.17.0.tar.xz','upstream/node-v22.17.0.tar.xz')
         for p in reports.iterdir():
             scan(p)
             z.write(p,'reports/'+p.name,compress_type=ZIP_DEFLATED)
         for name in Path('RELEASE-FILES.txt').read_text().splitlines():
             z.write(name,'project/'+name,compress_type=ZIP_DEFLATED)
-        for filename, path in [('rebuild.py','macos/rebuild.py'),('README.md','docs/release/REBUILD.md'),
-                               ('Rust-COPYRIGHT.html','tools/local/share/doc/rust/COPYRIGHT.html')]:
-            z.write(path,filename,compress_type=ZIP_DEFLATED)
+        z.write('docs/release/REBUILD.md','README.md')
         z.writestr('SHA256SUMS',''.join(hashlib.sha256(z.read(n)).hexdigest()+'  '+n+'\n' for n in z.namelist()))
     with ZipFile(output) as z:
         require(z.testzip() is None,'Source archive failed integrity check')

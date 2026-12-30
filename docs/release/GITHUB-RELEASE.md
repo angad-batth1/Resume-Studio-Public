@@ -1,4 +1,6 @@
-# Resume Studio 3.0 beta 8 for Mac
+# Resume Studio 3.0 Beta 9 — Flexible Layouts
+
+Open Technical Skills and choose **Two Columns**. Pick a width ratio from 40/60 to 60/40. Add and reorder categories independently or use **More actions** to move one across. Return to **Single Column** at any time. Save JSON to preserve inactive column settings. Check the exported PDF in your preferred reader. Very tall sections must be split or switched to one column.
 
 Choose **New Résumé** in the library or **Documents → New résumé** in the editor. Preview a full page before creating your own editable copy. Start with blank Jake’s Resume, a completely empty document or one of five fictional examples.
 

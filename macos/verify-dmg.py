@@ -11,6 +11,7 @@ import subprocess as sp
 import sys
 import tempfile
 import time
+import uuid
 
 from audit import audit, require, scan
 from package import app, mount
@@ -104,9 +105,25 @@ def verify(work):
             doc, = library['docs']
             if edit:
                 doc['name']['text'] = 'Aster Finch'
+                # Upgrade an existing version-2 document with legacy skill entries.
+                section = next(s for s in doc['sections'] if s['kind'] == 'skill')
+                require('layout' not in section, 'Unexpected legacy layout')
+                section['layout'] = dict(columns=2, left=55)
+                for side, label, value in [('left', 'Languages', 'Python'), ('right', 'Tools', 'Git')]:
+                    row = json.loads(json.dumps(section['entries'][0]))
+                    row.update(id=str(uuid.uuid4()), column=side)
+                    for field in row['fields']:
+                        field['id'] = str(uuid.uuid4())
+                    row['fields'][0]['text'] = label
+                    row['fields'][1]['text'] = value
+                    if side == 'left':
+                        section['entries'] = []
+                    section['entries'].append(row)
                 request('/api/library', library)
             else:
                 require(doc['name']['text'] == 'Aster Finch', 'Edit missing after restart')
+                require(section == next(s for s in doc['sections'] if s['kind'] == 'skill'),
+                        'Skills changed after restart')
                 pdf = request('/api/pdf', doc)
                 require(pdf.startswith(b'%PDF-') and b'%%EOF' in pdf[-50:], 'Invalid PDF')
                 path = home / 'test.pdf'

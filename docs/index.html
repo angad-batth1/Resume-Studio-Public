@@ -71,6 +71,16 @@ body:has(#proof[open]){overflow:hidden}
 <div id="library-view" hidden><div class="toolbar"><strong>All Documents</strong><span class="spacer"></span><span class="export">+ New résumé</span></div><div class="library-layout"><div class="library-side"><div class="side-item active">▤ &nbsp; All Documents</div><div class="side-item">◷ &nbsp; Recents</div><div class="side-item">☆ &nbsp; Favourites</div><div class="side-label">FOLDERS</div><div class="side-item">▱ &nbsp; Engineering</div><div class="side-item">▱ &nbsp; Research</div><div class="side-label">LIBRARY</div><div class="side-item">Archive</div><div class="side-item">Trash</div></div><div class="library-main"><div class="library-heading">All Documents <span style="font-size:10px;color:#abb0bb">Last modified</span></div><div class="library-grid"><div class="library-doc"><div class="mini-paper"><strong>JORDAN EXAMPLE</strong><div class="mini-line title"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line title"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line title"></div><div class="mini-line"></div><div class="mini-line"></div></div>Software Engineering<div class="doc-meta">Example document</div></div><div class="library-doc"><div class="mini-paper"><strong>JORDAN EXAMPLE</strong><div class="mini-line title"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line title"></div><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line title"></div><div class="mini-line"></div><div class="mini-line"></div></div>Research<div class="doc-meta">Example document</div></div><div class="library-doc"><div class="mini-paper new-paper">+</div>New résumé<div class="doc-meta">Template gallery</div></div></div></div></div></div>
 </div><p class="mock-caption" id="mock-caption"><strong>Illustrative interface.</strong> Fictional résumé data; not a screenshot or live LaTeX editor.</p></div></div></section>
 <section id="features" class="section white"><div class="wrap"><div class="section-head"><p class="eyebrow">Made for the way you apply</p><h2>Focus on the words.<br>Leave the typesetting to us.</h2><p>One purposeful workspace for maintaining a professional, consistent résumé.</p></div><div class="feature-grid"><article class="feature"><svg class="feature-icon icon" aria-hidden="true"><use href="#i-edit"/></svg><h3>Visual editing</h3><p>Update sections, titles, bullet points and links through structured controls instead of writing LaTeX commands.</p></article><article class="feature"><svg class="feature-icon icon" aria-hidden="true"><use href="#i-layout"/></svg><h3>Real LaTeX preview</h3><p>The desktop app is built around a genuine LaTeX compilation pipeline, with the PDF alongside your editor.</p></article><article class="feature"><svg class="feature-icon icon" aria-hidden="true"><use href="#i-folder"/></svg><h3>A résumé library</h3><p>Keep your master résumé and tailored versions together. Duplicate, organize and revisit documents.</p></article><article class="feature"><svg class="feature-icon icon" aria-hidden="true"><use href="#i-export"/></svg><h3>Take your work with you</h3><p>Export a typeset PDF, retain your LaTeX source, or keep a structured JSON backup.</p></article><article class="feature"><svg class="feature-icon icon" aria-hidden="true"><use href="#i-mac"/></svg><h3>Designed for Mac</h3><p>A dedicated macOS window, familiar keyboard shortcuts, and a distraction-free document workspace.</p></article><article class="feature"><svg class="feature-icon icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Local-first by design</h3><p>Work with files on your Mac. The editor is designed to save documents locally rather than require a cloud account.</p></article></div></div></section>
+<section class="section white" id="layouts" aria-labelledby="layout-title">
+<div class="wrap"><div class="section-head">
+<p class="eyebrow" id="layout-version">Beta 9 preview · Flexible Layouts</p>
+<h2 id="layout-title">Give your skills more room.</h2>
+<p>Choose two columns in Technical Skills. Move categories between sides, order each list independently and adjust the widths to fit longer entries.</p>
+</div>
+<figure style="margin:0 auto;max-width:880px">
+<img src="assets/flexible-layouts.png" width="1456" height="189" loading="lazy" style="display:block;width:100%;height:auto" alt="Compiled Technical Skills with Languages, Frameworks and Tools on the left and Libraries and Testing on the right">
+<figcaption class="samples-note">Fictional example compiled with LaTeX in Beta 9. <span id="layout-pending">Pending approval. The current download does not include this feature.</span></figcaption>
+</figure></div></section>
 <section class="section" id="templates" aria-labelledby="gallery-title">
 <div class="wrap"><div class="section-head">
 <p class="eyebrow" id="gallery-version">Resume Studio 3.0 Beta 8 preview</p>
@@ -126,6 +136,7 @@ const CONFIG = {
   repository: "https://github.com/angad-batth1/Resume-Studio-Public", // public source repository
   // Change approval only after independent testing and release review.
   releases: [
+    { beta: 9, bytes: 40566150, approved: false },
     { beta: 8, bytes: 40563488, approved: true },
     { beta: 7, bytes: 40555850, approved: true }
   ],
@@ -158,12 +169,16 @@ const CONFIG = {
     notes.href = repo + '/releases/tag/' + tag;
     notes.textContent = version + ' release notes';
     notes.hidden = false;
-    const ready = release.beta === 8;
+    const ready = release.beta >= 8;
+    if (release.beta >= 9) {
+      byId('layout-pending').hidden = true;
+      byId('layout-version').textContent = 'Beta 9 · Flexible Layouts';
+    }
     byId('pending').hidden = ready;
     byId('availability').hidden = ready;
-    if (ready) byId('gallery-version').textContent = 'Resume Studio 3.0 Beta 8';
+    if (ready) byId('gallery-version').textContent = 'Resume Studio ' + version;
     byId('release-description').textContent = ready
-      ? 'Choose from six editable templates in Resume Studio 3.0 Beta 8.'
+      ? 'Choose from six editable templates in Resume Studio ' + version + '.'
       : 'Beta 7 is available now. The six templates above are coming in Beta 8 after independent testing and approval.';
   }
 

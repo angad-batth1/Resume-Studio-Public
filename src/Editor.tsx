@@ -21,6 +21,10 @@ import {
 import { Menu, Text, Sort, type Save } from "./ui";
 import {
   uid,
+  widths,
+  supportsColumns,
+  skillColumns,
+  setColumns,
   E,
   S,
   F,
@@ -269,6 +273,7 @@ export function Editor({
   }
   function addEntry(s: Section, kind: Kind, index = s.entries.length) {
     const e = E(kind);
+    if (s.layout && kind === "skill") e.column = "right";
     s.entries.splice(index, 0, e);
     expand({ ...open, [s.id]: true, [e.id]: true });
     save();
@@ -472,55 +477,105 @@ export function Editor({
                             <button onClick={() => rename("")}>Done</button>
                           </div>
                         )}
-                        <Sort
-                          items={s.entries}
-                          save={save}
-                          render={(e, drag, more, index) => (
-                            <div className="entry">
-                              <div className="row">
-                                {drag}
-                                <button
-                                  className="entryTitle"
-                                  aria-expanded={!!open[e.id]}
-                                  onClick={() => toggle(e.id)}
+                        {supportsColumns(s) && (
+                          <div className="skillLayout">
+                            <label>
+                              Layout{" "}
+                              <select
+                                aria-label="Skills layout"
+                                value={s.layout?.columns ?? 1}
+                                onChange={(event) => {
+                                  setColumns(
+                                    s,
+                                    event.target.value === "2" ? 2 : 1,
+                                  );
+                                  save();
+                                }}
+                              >
+                                <option value="1">Single Column</option>
+                                <option value="2">Two Columns</option>
+                              </select>
+                            </label>
+                            {s.layout?.columns === 2 && (
+                              <label>
+                                Widths{" "}
+                                <select
+                                  aria-label="Column widths"
+                                  value={s.layout.left}
+                                  onChange={(event) => {
+                                    s.layout!.left =
+                                      widths[event.target.selectedIndex];
+                                    save();
+                                  }}
                                 >
-                                  {arrow(e.id)}
-                                  <b>{e.fields[0].text || names[e.kind]}</b>
-                                </button>
-                                {more(
-                                  e.kind === "heading" && (
+                                  {widths.map((w) => (
+                                    <option key={w} value={w}>
+                                      {w} / {100 - w}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            )}
+                          </div>
+                        )}
+                        {supportsColumns(s) && s.layout?.columns === 2 ? (
+                          <SkillColumns s={s} save={save} />
+                        ) : (
+                          <>
+                            <Sort
+                              items={s.entries}
+                              save={save}
+                              render={(e, drag, more, index) => (
+                                <div className="entry">
+                                  <div className="row">
+                                    {drag}
                                     <button
-                                      onClick={() =>
-                                        addEntry(s, "position", index + 1)
-                                      }
+                                      className="entryTitle"
+                                      aria-expanded={!!open[e.id]}
+                                      onClick={() => toggle(e.id)}
                                     >
-                                      <Plus />
-                                      Add nested position
+                                      {arrow(e.id)}
+                                      <b>{e.fields[0].text || names[e.kind]}</b>
                                     </button>
-                                  ),
-                                )}
-                              </div>
-                              {open[e.id] && (
-                                <Details e={e} s={s} save={save} />
+                                    {more(
+                                      e.kind === "heading" && (
+                                        <button
+                                          onClick={() =>
+                                            addEntry(s, "position", index + 1)
+                                          }
+                                        >
+                                          <Plus />
+                                          Add nested position
+                                        </button>
+                                      ),
+                                    )}
+                                  </div>
+                                  {open[e.id] && (
+                                    <Details e={e} s={s} save={save} />
+                                  )}
+                                </div>
                               )}
+                            />
+                            <div className="flex">
+                              <button
+                                className="add"
+                                onClick={() => addEntry(s, s.kind)}
+                              >
+                                <Plus />
+                                Add{" "}
+                                {s.kind === "heading"
+                                  ? "entry"
+                                  : names[s.kind].toLowerCase()}
+                              </button>
+                              <Menu
+                                label="Other layouts"
+                                face={<ChevronDown />}
+                              >
+                                {options((k) => addEntry(s, k))}
+                              </Menu>
                             </div>
-                          )}
-                        />
-                        <div className="flex">
-                          <button
-                            className="add"
-                            onClick={() => addEntry(s, s.kind)}
-                          >
-                            <Plus />
-                            Add{" "}
-                            {s.kind === "heading"
-                              ? "entry"
-                              : names[s.kind].toLowerCase()}
-                          </button>
-                          <Menu label="Other layouts" face={<ChevronDown />}>
-                            {options((k) => addEntry(s, k))}
-                          </Menu>
-                        </div>
+                          </>
+                        )}
                       </div>
                     )}
                   </div>
@@ -531,5 +586,68 @@ export function Editor({
         )}
       </div>
     </section>
+  );
+}
+
+function SkillColumns({ s, save }: { s: Section; save: Save }) {
+  const groups = skillColumns(s);
+  // Sort mutates its array. Commit both lists together as one undoable edit.
+  function commit(focus?: Entry) {
+    setColumns(s, 2, groups);
+    save();
+    if (focus)
+      requestAnimationFrame(() =>
+        document.getElementById(focus.fields[0].id)?.focus(),
+      );
+  }
+  return (
+    <div className="skillColumns">
+      {(["left", "right"] as const).map((side) => {
+        const other = side === "left" ? "right" : "left";
+        const items = groups[side];
+        return (
+          <section key={side} aria-label={side + " column"}>
+            <div className="label">
+              {side === "left" ? "Left" : "Right"} column
+            </div>
+            <Sort
+              items={items}
+              save={() => commit()}
+              render={(e, drag, more, i) => (
+                <div className="entry">
+                  <div className="row">
+                    {drag}
+                    <b>{e.fields[0].text || "Skill category"}</b>
+                    {more(
+                      <button
+                        onClick={() => {
+                          items.splice(i, 1);
+                          groups[other].push(e);
+                          commit(e);
+                        }}
+                      >
+                        Move to {other} column
+                      </button>,
+                    )}
+                  </div>
+                  <Details e={e} s={s} save={save} />
+                </div>
+              )}
+            />
+            <button
+              className="add"
+              onClick={() => {
+                const e = E("skill");
+                items.push(e);
+                commit(e);
+              }}
+            >
+              <Plus />
+              Add category
+            </button>
+          </section>
+        );
+      })}
+    </div>
   );
 }

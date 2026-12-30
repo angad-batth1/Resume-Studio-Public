@@ -1,6 +1,6 @@
 # Third-party notices
 
-For build 8 see the [beta component register](docs/release/COMPLIANCE.md). The ZIP discussion below applies to build 4.
+For build 9 see the [beta component register](docs/release/COMPLIANCE.md). The ZIP discussion below applies to build 4.
 
 The [project MIT license](LICENSE) applies only to original Resume Studio contributions. Existing notices, license terms and source requirements follow the components below. Preserve these files with the material they cover. Users retain their own document rights.
 

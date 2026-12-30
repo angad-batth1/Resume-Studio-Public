@@ -8,7 +8,7 @@ A JSON library backup may contain other versions, archived documents and trash. 
 
 ## Connections
 
-Build 8 asks before fetching Tectonic and TeX Live from GitHub release infrastructure and ftp.math.utah.edu. Those hosts see ordinary request metadata including your IP and the requested packages. Only fixed public URLs are requested. Setup runs before opening the editor and sends no document data. Verified files stay in Application Support under Resume Studio Public Runtime/7. Setup can repeat after damage or removal. No scheduled update check runs.
+Build 9 asks before fetching Tectonic and TeX Live from GitHub release infrastructure and ftp.math.utah.edu. Those hosts see ordinary request metadata including your IP and the requested packages. Only fixed public URLs are requested. Setup runs before opening the editor and sends no document data. Verified files stay in Application Support under Resume Studio Public Runtime/7. Setup can repeat after damage or removal. No scheduled update check runs.
 
 The editor uses a local HTTP service on IPv4 loopback. It sends requests to relative API paths, loads its PDF worker locally and compiles generated LaTeX using Tectonic in cached-only and untrusted modes. The reviewed application source contains no analytics endpoint, automatic cloud backup or résumé upload feature.
 

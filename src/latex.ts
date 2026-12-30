@@ -1,5 +1,13 @@
 import { readFileSync } from "node:fs";
-import { defaults, type Doc, type Entry, type Field } from "./model.ts";
+import {
+  defaults,
+  skillColumns,
+  supportsColumns,
+  type Section,
+  type Doc,
+  type Entry,
+  type Field,
+} from "./model.ts";
 
 const template = readFileSync(
   new URL("../template.txt", import.meta.url),
@@ -33,7 +41,24 @@ function link(raw: string, value: string) {
     .replace(/[%&#_]/g, "\\$&");
   return "\\href{" + url + "}{" + value + "}";
 }
-function rich(f: Field) {
+// Leave ordinary words untouched. Offer TeX break points inside long identifiers.
+function narrow(text: string) {
+  // Distinguish typed hyphens from en/em dashes on reimport.
+  const encode = (s: string) => s.split("-").map(escapeTex).join("{-}");
+  return text
+    .split(/( +)/)
+    .map((word) => {
+      if (word.startsWith(" "))
+        return word.length === 1 ? " " : "\\ ".repeat(word.length);
+      if (word.length < 13) return encode(word);
+      return word
+        .match(/[\s\S]{1,8}/gu)!
+        .map(encode)
+        .join("\\allowbreak{}");
+    })
+    .join("");
+}
+function rich(f: Field, compact = false) {
   const cuts = [
     ...new Set([0, f.text.length, ...f.marks.flatMap((m) => [m.from, m.to])]),
   ].sort((a, b) => a - b);
@@ -41,7 +66,7 @@ function rich(f: Field) {
     .slice(1)
     .map((to, i) => {
       const from = cuts[i];
-      let value = escapeTex(f.text.slice(from, to));
+      let value = (compact ? narrow : escapeTex)(f.text.slice(from, to));
       const marks = f.marks.filter((m) => m.from <= from && m.to >= to);
       for (const [style, cmd] of Object.entries({
         bold: "textbf",
@@ -60,7 +85,7 @@ function item(f: Field) {
 }
 function render(e: Entry) {
   const bullets = e.bullets.filter((f) => f.text.trim());
-  const [a, b, c, d] = e.fields.map(rich);
+  const [a, b, c, d] = e.fields.map((f) => rich(f));
   let heading = "";
   switch (e.kind) {
     case "item":
@@ -88,6 +113,34 @@ function render(e: Entry) {
         bullets.map(item).join("\n") +
         "\n\\resumeItemListEnd"
       : "")
+  );
+}
+function columns(s: Section) {
+  const { left, right } = skillColumns(s);
+  const width = s.layout!.left;
+  function box(entries: Entry[], percent: number) {
+    const size = percent / 100;
+    const rows = entries.map((e) => {
+      const label = rich(e.fields[0], true),
+        value = rich(e.fields[1], true);
+      return label || value ? "\\textbf{" + label + "}{: " + value + "}" : "{}";
+    });
+    return (
+      "\\begin{minipage}[t]{\\dimexpr" +
+      size +
+      "\\linewidth-" +
+      size +
+      "em\\relax}\\raggedright\\strut{}" +
+      rows.join("\\par\n") +
+      "\\end{minipage}"
+    );
+  }
+  return (
+    "\\small{\\item{\\resumeSkillColumns{" +
+    box(left, width) +
+    "\\hspace{1em}" +
+    box(right, 100 - width) +
+    "}}}"
   );
 }
 export function generate(doc: Doc) {
@@ -120,6 +173,19 @@ export function generate(doc: Doc) {
       (1 - 2 * l.vertical) +
       "in}\n";
   if (l.line !== 1) pre += "\\linespread{" + l.line + "}\n";
+  // Minipages cannot break across pages. Refuse a clipped PDF even on external compilation.
+  if (
+    doc.sections.some(
+      (s) => !s.hidden && s.layout?.columns === 2 && supportsColumns(s),
+    )
+  )
+    pre += String.raw`
+\newcommand{\resumeSkillColumns}[1]{%
+  \leavevmode\setbox0=\hbox{#1}%
+  \ifdim\dimexpr\ht0+\dp0\relax>\textheight
+    \PackageError{ResumeStudio}{Skills exceed one page. Split the section or use Single Column}{}%
+  \fi\box0}
+`;
   const size =
     l.name === defaults.name
       ? "\\Huge"
@@ -153,6 +219,14 @@ export function generate(doc: Doc) {
   for (const s of doc.sections) {
     if (s.hidden) continue;
     lines.push("\\section{" + rich(s.title) + "}");
+    if (s.layout?.columns === 2 && supportsColumns(s)) {
+      lines.push(
+        "\\resumeSubHeadingListStart",
+        columns(s),
+        "\\resumeSubHeadingListEnd",
+      );
+      continue;
+    }
     const entries = s.entries.filter(
       (e) =>
         [...e.fields, ...e.bullets].some((f) => f.text.trim()) ||

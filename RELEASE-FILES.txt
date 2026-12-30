@@ -1,5 +1,7 @@
+.gitattributes
 .github/workflows/ci.yml
 .gitignore
+CODEBASE-GUIDE.md
 CONTRIBUTING.md
 LICENSE
 PRIVACY.md
@@ -76,8 +78,8 @@ macos/node.plist
 macos/package.py
 macos/rebuild.py
 macos/runtime.mjs
-macos/setup.mjs
 macos/service.ts
+macos/setup.mjs
 macos/standalone.py
 macos/test.mjs
 macos/texaudit.py
@@ -104,6 +106,8 @@ src/templates.ts
 src/ui.tsx
 template.txt
 tests/browser.ts
+tests/columns-browser.ts
+tests/columns.test.ts
 tests/library.ts
 tests/studio.test.ts
 tests/templates.test.ts

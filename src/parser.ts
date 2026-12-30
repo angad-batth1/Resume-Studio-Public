@@ -6,6 +6,7 @@ import {
   uid,
   resume,
   layout,
+  widths,
   type Field,
   type Entry,
   type Section,
@@ -106,7 +107,8 @@ export function parse(source: string, title: string) {
         ["textit", "italic"],
         ["underline", "underline"],
       ]);
-      if (styles.has(k)) append(read(r.arg(), depth + 1), styles.get(k));
+      if (k === "allowbreak" && text.startsWith("{}", r.i)) r.i += 2;
+      else if (styles.has(k)) append(read(r.arg(), depth + 1), styles.get(k));
       else if (k === "href" || k === "url") {
         const url = r.arg().replace(/\\([%&#_$])/g, "$1");
         append(k === "url" ? F(url) : read(r.arg(), depth + 1), "link", url);
@@ -166,6 +168,117 @@ export function parse(source: string, title: string) {
     entry = e;
     return e;
   }
+  function unsupported(): never {
+    throw Error(
+      "Cannot safely convert this column layout. Keep the original .tex file and use two simple bold-label skills columns.",
+    );
+  }
+  function beginColumns(left: number) {
+    const width = widths.find((w) => w === left);
+    if (!section || section.entries.length || section.layout || !width)
+      return unsupported();
+    section.kind = "skill";
+    section.layout = { columns: 2, left: width };
+  }
+  function category(side: "left" | "right", label: string, value: string) {
+    const e = add(E("skill"));
+    e.column = side;
+    e.fields[0] = read(label);
+    e.fields[1] = read(value);
+  }
+  function boxes(content: string) {
+    const r = new Reader(content);
+    function expect(token: string) {
+      r.skip();
+      if (!content.startsWith(token, r.i)) unsupported();
+      r.i += token.length;
+    }
+    let total = 0;
+    for (const side of ["left", "right"] as const) {
+      if (side === "right") expect("\\hspace{1em}");
+      expect("\\begin{minipage}[t]");
+      const size = r.arg().match(/^\\dimexpr(0\.\d+)\\linewidth-\1em\\relax$/);
+      if (!size) return unsupported();
+      const percent = Number(size[1]) * 100;
+      if (side === "left") beginColumns(Math.round(percent));
+      if (!widths.some((w) => w / 100 === Number(size[1]))) unsupported();
+      total += Math.round(percent);
+      expect("\\raggedright\\strut{}");
+      r.skip();
+      if (!content.startsWith("\\end", r.i)) {
+        while (true) {
+          if (content.startsWith("{}", r.i)) {
+            r.i += 2;
+            category(side, "", "");
+          } else {
+            expect("\\textbf");
+            const label = r.arg(),
+              value = r.arg();
+            if (!value.startsWith(": ")) unsupported();
+            category(side, label, value.slice(2));
+          }
+          r.skip();
+          if (!content.startsWith("\\par", r.i)) break;
+          expect("\\par");
+          r.skip();
+        }
+      }
+      expect("\\end{minipage}");
+    }
+    r.skip();
+    if (total !== 100 || r.i !== content.length) unsupported();
+  }
+  // A small, explicit table grammar. Skip balanced groups and escaped ampersands.
+  function table(env: string) {
+    if (env === "tabularx" && !["\\linewidth", "\\textwidth"].includes(r.arg()))
+      unsupported();
+    const spec = r.arg().replace(/\s/g, "");
+    if (!/^(?:@\{\})?(?:X(?:@\{\\hspace\{1em\}\})?X|ll)(?:@\{\})?$/.test(spec))
+      unsupported();
+    beginColumns(50);
+    let start = r.i,
+      right = false;
+    function cell() {
+      const text = r.s.slice(start, r.i).trim();
+      if (!text) return;
+      const c = new Reader(text);
+      if (text[0] !== "\\" || c.cmd() !== "textbf") unsupported();
+      const label = c.arg();
+      let value = text.slice(c.i).trim();
+      if (!label.endsWith(":") && !/^:|^\{:/.test(value)) unsupported();
+      if (value.startsWith("{:")) {
+        value = c.arg();
+        c.skip();
+        if (c.i !== text.length) unsupported();
+      }
+      category(
+        right ? "right" : "left",
+        label.replace(/:$/, ""),
+        value.replace(/^:\s*/, ""),
+      );
+    }
+    while (r.i < r.s.length) {
+      if (r.s.startsWith("\\end{" + env + "}", r.i)) {
+        if (right) cell();
+        else if (r.s.slice(start, r.i).trim()) unsupported();
+        r.i += env.length + 6;
+        section!.entries.sort(
+          (a, b) => Number(a.column === "right") - Number(b.column === "right"),
+        );
+        return;
+      }
+      if (r.s[r.i] === "&" || r.s.startsWith("\\\\", r.i)) {
+        if (right !== (r.s[r.i] === "\\")) unsupported();
+        cell();
+        r.i += right ? 2 : 1;
+        start = r.i;
+        right = !right;
+      } else if (r.s[r.i] === "{") r.arg();
+      else if (r.s[r.i] === "\\") r.cmd();
+      else r.i++;
+    }
+    unsupported();
+  }
   while (r.i < r.s.length) {
     r.skip();
     if (r.i >= r.s.length) break;
@@ -218,7 +331,18 @@ export function parse(source: string, title: string) {
           .trim()
           .replace(/^\\item\s*/, ""),
       );
-      const skills = new Reader(rows.arg());
+      const content = rows.arg().trim();
+      if (content.startsWith("\\resumeSkillColumns")) {
+        rows.skip();
+        if (rows.i !== rows.s.length) unsupported();
+        const block = new Reader(content);
+        if (block.cmd() !== "resumeSkillColumns") unsupported();
+        boxes(block.arg());
+        if (block.i !== content.length) unsupported();
+        continue;
+      }
+      if (content.includes("\\begin{")) unsupported();
+      const skills = new Reader(content);
       while (skills.i < skills.s.length) {
         skills.skip();
         if (skills.i === skills.s.length) break;
@@ -234,6 +358,12 @@ export function parse(source: string, title: string) {
       }
     } else if (k === "begin" || k === "end") {
       const env = r.arg();
+      if (k === "begin" && ["tabular", "tabularx"].includes(env)) {
+        table(env);
+        continue;
+      }
+      if (/^(?:tabular|multicol|minipage|paracol|longtable|columns)/.test(env))
+        unsupported();
       if (env !== "itemize") warnings.add("Unsupported environment: " + env);
       if (r.s[r.i] === "[")
         r.i += r.s.slice(r.i).match(/^\[[^\]]*\]/)?.[0].length ?? 0;
@@ -242,5 +372,11 @@ export function parse(source: string, title: string) {
     )
       warnings.add("Unsupported command: \\" + k);
   }
+  if (
+    doc.sections.some(
+      (s) => s.layout && (warnings.size || s.entries.some((e) => !e.column)),
+    )
+  )
+    unsupported();
   return { doc: resume.parse(doc), warnings: [...warnings] };
 }

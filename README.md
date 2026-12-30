@@ -15,9 +15,21 @@ Editing a résumé for a particular job often means maintaining several copies o
 - Search documents, organize folders, archive drafts and restore items from Trash.
 - Export a PDF, editable LaTeX, a document JSON file or a whole-library backup.
 
+## Flexible Layouts in 3.0 Beta 9
+
+Open **Technical Skills** under **Content** and choose **Two Columns**. The first half goes left, including the extra category if the count is odd. Set **Widths** to change the PDF split. The editor keeps both inputs equally wide, stacking them in narrow windows.
+
+Use **Add category** on either side. In a category’s **More actions** menu, move it up or down, send it to the end of the opposite column, duplicate it or delete it. Tab to the menu, press Return, use the arrow keys and press Return again. Drag within a column if you prefer.
+
+**Single Column** shows the left list followed by the right. Assignments and widths stay in the document and JSON. Reordering the single list changes relative order within each side. New categories added while a split is remembered go right. Switch back to see the two lists again. Mixed entry types use the original editor.
+
+A split section moves as a unit. If it exceeds a page, split the section or choose one column. Check PDF reading order with your intended reader. Save JSON for all layout choices. LaTeX describes only the visible layout. Older releases may strip the new metadata when saving.
+
+See the [developer guide](CODEBASE-GUIDE.md) and [DMG rebuild steps](docs/release/REBUILD.md).
+
 ## Which version should I use?
 
-The **3.0 build 8 beta** targets Apple Silicon Macs running macOS 15 or later. It is ad hoc signed and unnotarized. With consent, setup downloads about 39 MB once. Public distribution is pending approval and independent testing. See the [release audit](docs/release/DMG-AUDIT.md) and [installation instructions](docs/release/GITHUB-RELEASE.md).
+The **3.0 build 9 beta** targets Apple Silicon Macs running macOS 15 or later. It is ad hoc signed and unnotarized. With consent, setup downloads about 39 MB once. Public distribution is pending approval and independent testing. See the [release audit](docs/release/DMG-AUDIT.md) and [installation instructions](docs/release/GITHUB-RELEASE.md).
 
 The [build 4 manifest](RELEASE-MANIFEST.md) describes historical ZIPs with a different launcher, packaging recipe and import checks. Its hashes and testing results apply only to those ZIPs.
 
@@ -50,9 +62,10 @@ The candidate is ad-hoc signed and has no Apple notarization. Gatekeeper may blo
 npm test
 npm run test:browser
 npm run test:library
+npm run test:columns
 ```
 
-Run these after setup and build. The two browser suites require installed Google Chrome. For a local native build, see [Contributing](CONTRIBUTING.md). The repository's `npm run package:mac` uses local tools and cached TeX files. It cannot reproduce the candidate ZIPs.
+Run these after setup and build. The three browser suites require installed Google Chrome. For a local native build, see [Contributing](CONTRIBUTING.md). The repository's `npm run package:mac` uses local tools and cached TeX files. It cannot reproduce the candidate ZIPs.
 
 ## Privacy and limits
 

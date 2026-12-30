@@ -123,3 +123,9 @@
 !/tests/templates.test.ts
 !/tests/workflows.ts
 !/tsconfig.json
+!/CODEBASE-GUIDE.md
+!/tests/columns.test.ts
+!/tests/columns-browser.ts
+!/docs/assets/
+!/docs/assets/flexible-layouts.png
+!/.gitattributes

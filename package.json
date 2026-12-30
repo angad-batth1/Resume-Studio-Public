@@ -8,6 +8,7 @@
     "start": "node --import tsx server.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "node --import tsx tests/browser.ts",
+    "test:columns": "node --import tsx tests/columns-browser.ts",
     "test:library": "node --import tsx tests/library.ts",
     "test:mac": "node --import tsx --test macos/test.mjs && npm run test:browser -- --mac && npm run test:library -- --mac",
     "setup:tex": "node --import tsx setup.ts",

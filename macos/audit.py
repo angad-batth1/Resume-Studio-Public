@@ -40,6 +40,7 @@ def audit(app):
     sp.run(['codesign', '--verify', '--deep', '--strict', app], check=True)
     c = app / 'Contents'
     plist = plistlib.loads((c / 'Info.plist').read_bytes())
+    require(plist['CFBundleShortVersionString'] == '3.0' and plist['CFBundleVersion'] == '9', 'Unexpected version')
     require(plist['LSMinimumSystemVersion'] == '15.0' and
             plist['CFBundleIdentifier'] == 'local.resumestudio.public.launcher', 'Unexpected app metadata')
     resources = c / 'Resources'

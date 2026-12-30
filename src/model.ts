@@ -28,9 +28,15 @@ export const kinds = [
   "skill",
   "item",
 ] as const;
+export const widths = [40, 45, 50, 55, 60] as const;
+const sectionLayout = z.object({
+  columns: z.literal([1, 2]).catch(1),
+  left: z.literal(widths).catch(50),
+});
 const entry = z.object({
   id,
   kind: z.enum(kinds),
+  column: z.enum(["left", "right"]).optional().catch(undefined),
   fields: z.array(field).length(4),
   bullets: z.array(field),
   url,
@@ -42,6 +48,7 @@ const section = z.object({
   hidden: z.boolean(),
   kind: z.enum(kinds),
   entries: z.array(entry),
+  layout: sectionLayout.optional().catch(undefined),
 });
 export const defaults = {
   font: 11 as const,
@@ -127,6 +134,35 @@ export function edit(f: Field, text: string) {
 }
 export function move<T>(xs: T[], i: number, j: number) {
   xs.splice(j, 0, ...xs.splice(i, 1));
+}
+export function supportsColumns(s: Section) {
+  return s.kind === "skill" && s.entries.every((e) => e.kind === "skill");
+}
+
+// Entries own their assignment so cloning an entry (or a document) needs no ID remapping.
+export function skillColumns(s: Section) {
+  const left: Entry[] = [],
+    right: Entry[] = [];
+  s.entries.forEach((e, i) => {
+    const side =
+      e.column ?? (i < Math.ceil(s.entries.length / 2) ? "left" : "right");
+    (side === "left" ? left : right).push(e);
+  });
+  return { left, right };
+}
+export function setColumns(
+  s: Section,
+  columns: 1 | 2,
+  groups = skillColumns(s),
+) {
+  if (!supportsColumns(s)) return;
+  s.layout = { columns, left: s.layout?.left ?? 50 };
+  if (columns === 2) {
+    const { left, right } = groups;
+    left.forEach((e) => (e.column = "left"));
+    right.forEach((e) => (e.column = "right"));
+    s.entries = left.concat(right);
+  }
 }
 export function travel(past: Doc[], current: Doc, future: Doc[]) {
   const next = past.pop();
